@@ -1,0 +1,50 @@
+<resources>
+    <!-- Application and Activity Titles -->
+    <string name="app_name">BagiWaris!</string>
+    <string name="app_tagline">Kalkulator Waris Islam (Ilmu Faraid)</string>
+    <string name="author_name">Luthfi Karim Amrullah</string>
+    <string name="title_activity_splash">BagiWaris!</string>
+    <string name="title_activity_welcome_kalkulator">Mulai Perhitungan</string>
+    <string name="title_activity_kalkulator_data_pewaris">Data Pewaris</string>
+    <string name="title_activity_kalkulator_data_ahli_waris">Data Ahli Waris</string>
+    <string name="title_activity_data_harta">Data Harta Pewaris</string>
+    <string name="title_activity_ringkasan">Ringkasan Data</string>
+    <string name="title_activity_hasil">Hasil Perhitungan Waris</string>
+    <string name="title_activity_panduan">Panduan Ilmu Faraid</string>
+    <string name="title_activity_riwayat">Riwayat Perhitungan</string>
+
+    <!-- Common Actions -->
+    <string name="action_back">Kembali</string>
+    <string name="action_next">Lanjut</string>
+    <string name="action_calculate">Hitung Waris</string>
+    <string name="action_reset">Ulangi</string>
+    <string name="action_share">Bagikan</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_save">Simpan Riwayat</string>
+    <string name="action_home">Beranda</string>
+
+    <!-- Data Pewaris -->
+    <string name="label_name">Nama Pewaris (Almarhum / Almarhumah)</string>
+    <string name="hint_name">Contoh: H. Ahmad Fauzi</string>
+    <string name="label_gender">Jenis Kelamin Pewaris</string>
+    <string name="gender_male">Laki-laki</string>
+    <string name="gender_female">Perempuan</string>
+    <string name="label_marital_status">Status Pernikahan</string>
+    <string name="marital_status_married">Sudah Menikah</string>
+    <string name="marital_status_single">Belum Menikah</string>
+
+    <!-- Kondisi Pasangan & Orang Tua -->
+    <string name="kondisi_pasangan">Kondisi Pasangan</string>
+    <string name="masih_hidup">Masih Hidup</string>
+    <string name="cerai_hidup">Cerai Hidup</string>
+    <string name="cerai_mati">Cerai Mati (Wafat Lebih Dulu)</string>
+    <string name="orang_tua_pewaris">Orang Tua Pewaris</string>
+    <string name="bapak_hidup_ibu_hidup">Ayah Hidup, Ibu Hidup</string>
+    <string name="bapak_hidup_ibu_wafat">Ayah Hidup, Ibu Wafat</string>
+    <string name="bapak_wafat_ibu_hidup">Ayah Wafat, Ibu Hidup</string>
+    <string name="bapak_wafat_ibu_wafat">Ayah Wafat, Ibu Wafat</string>
+
+    <!-- About Dialog -->
+    <string name="about_title">Tentang BagiWaris!</string>
+    <string name="about_message">BagiWaris! adalah aplikasi kalkulator pembagian harta warisan berdasarkan Ilmu Faraid (Hukum Waris Islam) mengacu pada Al-Qur\'an (QS. An-Nisa: 11, 12, 176), Jumhur Ulama (Mazhab Syafi\'i), dan Kompilasi Hukum Islam (KHI).\n\nFitur utama:\n• Perhitungan pecahan eksak (tanpa pembulatan keliru)\n• Deteksi otomatis Hijab (Mahjub), \'Aul, Radd, Umariyatain, dan Musytarakah\n• Potongan Tirkah: Biaya jenazah, hutang, dan wasiat (maks 1/3)\n• Riwayat &amp; ekspor laporan hasil perhitungan\n\nCatatan: Untuk kasus sengketa atau perkara waris yang sangat kompleks, tetap disarankan berkonsultasi dengan ulama faraid atau Pengadilan Agama setempat.\n\nDikembangkan oleh: Luthfi Karim Amrullah\nVersi 2.0.0</string>
+</resources>

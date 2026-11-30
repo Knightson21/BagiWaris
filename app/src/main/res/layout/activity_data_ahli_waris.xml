@@ -1,0 +1,527 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_view"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_obsidian">
+
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:srcCompat="@drawable/bg2" />
+
+    <View
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_scrim_dark"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@+id/bottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:id="@+id/tvStepBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_badge_gold"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="4dp"
+                android:text="LANGKAH 2 DARI 4 • BAGIAN 1/3"
+                android:textColor="@color/gold_primary"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStepTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/umum"
+                android:text="Pasangan &amp; Keturunan"
+                android:textColor="@color/white"
+                android:textSize="26sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvStepSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Isi ahli waris yang masih hidup pada saat pewaris wafat."
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <ProgressBar
+                android:id="@+id/progressStep"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:layout_marginTop="14dp"
+                android:max="100"
+                android:progress="35"
+                android:progressBackgroundTint="@color/surface_input"
+                android:progressTint="@color/gold_primary" />
+
+            <!-- ==================== SUBSTEP 1: PASANGAN & ANAK ==================== -->
+            <LinearLayout
+                android:id="@+id/sectionSpouseChildren"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="vertical">
+
+                <!-- Info note if unmarried -->
+                <LinearLayout
+                    android:id="@+id/cardUnmarriedInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:background="@drawable/bg_card_gold"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Pewaris Belum Menikah"
+                        android:textColor="@color/gold_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Bagian pasangan dan keturunan dilewati secara otomatis. Klik Lanjut untuk mengisi data Orang Tua &amp; Saudara."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- Spouse Card -->
+                <LinearLayout
+                    android:id="@+id/cardSpouse"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_dark"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/tvSpouseTitle"
+                        style="@style/BagiWaris.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kondisi Istri" />
+
+                    <RadioGroup
+                        android:id="@+id/rgSpouseCondition"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbMasihHidup"
+                            style="@style/BagiWaris.RadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/masih_hidup" />
+
+                        <RadioButton
+                            android:id="@+id/rbCeraiHidup"
+                            style="@style/BagiWaris.RadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/cerai_hidup" />
+
+                        <RadioButton
+                            android:id="@+id/rbCeraiMati"
+                            style="@style/BagiWaris.RadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/cerai_mati" />
+                    </RadioGroup>
+
+                    <LinearLayout
+                        android:id="@+id/containerWifeCount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@color/gold_border" />
+
+                        <include
+                            android:id="@+id/rowJumlahIstri"
+                            layout="@layout/view_counter_row" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Children & Grandchildren Card -->
+                <LinearLayout
+                    android:id="@+id/cardChildren"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_card_dark"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/BagiWaris.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Anak Kandung" />
+
+                    <include
+                        android:id="@+id/rowAnakLk"
+                        layout="@layout/view_counter_row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/gold_border" />
+
+                    <include
+                        android:id="@+id/rowAnakPr"
+                        layout="@layout/view_counter_row" />
+
+                    <!-- Optional Grandchildren from Son -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@color/gold_border" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="Cucu dari Anak Laki-laki (Opsional)"
+                        android:textColor="@color/gold_accent"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Hanya cucu yang lahir dari anak laki-laki pewaris (terhalang jika ada Anak Laki-laki)."
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+
+                    <include
+                        android:id="@+id/rowCucuLk"
+                        layout="@layout/view_counter_row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/gold_border" />
+
+                    <include
+                        android:id="@+id/rowCucuPr"
+                        layout="@layout/view_counter_row" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ==================== SUBSTEP 2: ORANG TUA & LELUHUR ==================== -->
+            <LinearLayout
+                android:id="@+id/sectionParents"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_dark"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/BagiWaris.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/orang_tua_pewaris" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Pilih kondisi Ayah dan Ibu kandung pewaris saat pewaris wafat."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+
+                    <RadioGroup
+                        android:id="@+id/rgParentsCondition"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbAyahHidupIbuHidup"
+                            style="@style/BagiWaris.RadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/bapak_hidup_ibu_hidup" />
+
+                        <RadioButton
+                            android:id="@+id/rbAyahHidupIbuWafat"
+                            style="@style/BagiWaris.RadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/bapak_hidup_ibu_wafat" />
+
+                        <RadioButton
+                            android:id="@+id/rbAyahWafatIbuHidup"
+                            style="@style/BagiWaris.RadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/bapak_wafat_ibu_hidup" />
+
+                        <RadioButton
+                            android:id="@+id/rbAyahWafatIbuWafat"
+                            style="@style/BagiWaris.RadioButton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/bapak_wafat_ibu_wafat" />
+                    </RadioGroup>
+                </LinearLayout>
+
+                <!-- Optional Grandparents -->
+                <LinearLayout
+                    android:id="@+id/cardGrandparents"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/bg_card_dark"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/BagiWaris.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Kakek &amp; Nenek (Opsional)" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Centang jika masih hidup saat pewaris wafat. Kakek terhalang Ayah; Nenek terhalang Ibu."
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbKakekHidup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:buttonTint="@color/gold_primary"
+                        android:text="Kakek (Ayah dari Ayah) masih hidup"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbNenekIbuHidup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/gold_primary"
+                        android:text="Nenek (Ibu dari Ibu) masih hidup"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+
+                    <CheckBox
+                        android:id="@+id/cbNenekAyahHidup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="@color/gold_primary"
+                        android:text="Nenek (Ibu dari Ayah) masih hidup"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ==================== SUBSTEP 3: SAUDARA ==================== -->
+            <LinearLayout
+                android:id="@+id/sectionSiblings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card_dark"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/BagiWaris.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saudara Kandung (Seayah &amp; Seibu)" />
+
+                    <include
+                        android:id="@+id/rowSdrKandungLk"
+                        layout="@layout/view_counter_row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/gold_border" />
+
+                    <include
+                        android:id="@+id/rowSdrKandungPr"
+                        layout="@layout/view_counter_row" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card_dark"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/BagiWaris.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saudara Seayah (Lain Ibu)" />
+
+                    <include
+                        android:id="@+id/rowSdrSeayahLk"
+                        layout="@layout/view_counter_row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/gold_border" />
+
+                    <include
+                        android:id="@+id/rowSdrSeayahPr"
+                        layout="@layout/view_counter_row" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_card_dark"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        style="@style/BagiWaris.SectionTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Saudara Seibu (Lain Ayah)" />
+
+                    <include
+                        android:id="@+id/rowSdrSeibuLk"
+                        layout="@layout/view_counter_row" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/gold_border" />
+
+                    <include
+                        android:id="@+id/rowSdrSeibuPr"
+                        layout="@layout/view_counter_row" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Tip: Tetap masukkan jumlah saudara meskipun Ayah atau Anak Laki-laki masih hidup, karena keberadaan ≥ 2 saudara memengaruhi bagian Ibu (dari 1/3 menjadi 1/6)."
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_card_elevated"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="14dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/btnKembali"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_button_outline"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="←  Kembali"
+            android:textColor="@color/gold_primary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnLanjut"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1.3"
+            android:background="@drawable/bg_button_gold"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="Lanjut  →"
+            android:textColor="@color/text_on_gold"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/icon"
+        android:label="@string/app_name"
+        android:roundIcon="@drawable/icon"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BagiWaris"
+        tools:targetApi="31">
+
+        <activity
+            android:name=".SplashScreenActivity"
+            android:exported="true"
+            android:theme="@style/Theme.BagiWaris">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.BagiWaris" />
+
+        <activity
+            android:name=".WelcomeKalkulator"
+            android:exported="false"
+            android:label="@string/title_activity_welcome_kalkulator" />
+
+        <activity
+            android:name=".KalkulatorDataPewaris"
+            android:exported="false"
+            android:label="@string/title_activity_kalkulator_data_pewaris"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".KalkulatorDataAhliWaris"
+            android:exported="false"
+            android:label="@string/title_activity_kalkulator_data_ahli_waris"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".KalkulatorDataHarta"
+            android:exported="false"
+            android:label="@string/title_activity_data_harta"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".KalkulatorRingkasan"
+            android:exported="false"
+            android:label="@string/title_activity_ringkasan" />
+
+        <activity
+            android:name=".KalkulatorHasil"
+            android:exported="false"
+            android:label="@string/title_activity_hasil" />
+
+        <activity
+            android:name=".PanduanFaraidActivity"
+            android:exported="false"
+            android:label="@string/title_activity_panduan" />
+
+        <activity
+            android:name=".RiwayatActivity"
+            android:exported="false"
+            android:label="@string/title_activity_riwayat" />
+
+    </application>
+
+</manifest>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Core Black & Gold Islamic Palette -->
+    <color name="bg_obsidian">#FF0B0C0E</color>
+    <color name="surface_card">#E615171B</color>
+    <color name="surface_card_elevated">#F01D2026</color>
+    <color name="surface_input">#FF1E2228</color>
+
+    <color name="gold_primary">#FFF2C94C</color>
+    <color name="gold_accent">#FFD4AF37</color>
+    <color name="gold_deep">#FFB8860B</color>
+    <color name="gold_border">#59D4AF37</color>
+    <color name="gold_tint_bg">#24F2C94C</color>
+
+    <color name="text_primary">#FFF8F9FA</color>
+    <color name="text_secondary">#FFB8BEC8</color>
+    <color name="text_muted">#FF7E8694</color>
+    <color name="text_on_gold">#FF121212</color>
+
+    <!-- Semantic Colors -->
+    <color name="emerald">#FF2ECC71</color>
+    <color name="emerald_bg">#262ECC71</color>
+    <color name="amber_warn">#FFFFB74D</color>
+    <color name="amber_bg">#26FFB74D</color>
+    <color name="coral_danger">#FFEF5350</color>
+    <color name="coral_bg">#26EF5350</color>
+    <color name="sky_info">#FF4FC3F7</color>
+    <color name="lavender_accent">#FFBA68C8</color>
+
+    <!-- Legacy compatibility aliases -->
+    <color name="primary_color">#FF2ECC71</color>
+    <color name="secondary_color">#FFF2C94C</color>
+    <color name="highlight_color">#FF4FC3F7</color>
+    <color name="highlight_color_faded">#F8E91EAF</color>
+</resources>
