@@ -252,6 +252,41 @@ class KalkulatorHasil : AppCompatActivity() {
             }
         }
 
+        binding.btnExportPng.setOnClickListener {
+            val options = arrayOf("Simpan Gambar PNG ke Galeri", "Bagikan Gambar PNG (WhatsApp / Lainnya)")
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Ekspor Hasil ke PNG")
+                .setItems(options) { _, which ->
+                    val bitmap = com.luthfikarim.bagiwaris.ui.common.PngReportExporter.renderFaraidResultBitmap(currentResult)
+                    if (which == 0) {
+                        com.luthfikarim.bagiwaris.ui.common.PngReportExporter.saveToGallery(this, bitmap, "BagiWaris_Faraid").fold(
+                            onSuccess = { path -> Toast.makeText(this, "PNG tersimpan di $path", Toast.LENGTH_LONG).show() },
+                            onFailure = { err -> Toast.makeText(this, "Gagal menyimpan PNG: ${err.message}", Toast.LENGTH_LONG).show() }
+                        )
+                    } else {
+                        com.luthfikarim.bagiwaris.ui.common.PngReportExporter.sharePng(
+                            this,
+                            bitmap,
+                            "BagiWaris_Faraid",
+                            "Bagikan Hasil Perhitungan Waris (PNG)"
+                        ).onFailure { err ->
+                            Toast.makeText(this, "Gagal membagikan PNG: ${err.message}", Toast.LENGTH_LONG).show()
+                        }
+                    }
+                }
+                .show()
+        }
+
+        binding.btnOpenTirkah.setOnClickListener {
+            val intent = Intent(this, com.luthfikarim.bagiwaris.ui.tirkah.TirkahWorkspaceActivity::class.java).apply {
+                putExtra(
+                    com.luthfikarim.bagiwaris.ui.tirkah.TirkahWorkspaceActivity.EXTRA_BOOTSTRAP_WARIS_JSON,
+                    Gson().toJson(currentInput)
+                )
+            }
+            startActivity(intent)
+        }
+
         binding.btnBeranda.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_NEW_TASK

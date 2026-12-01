@@ -73,7 +73,6 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         val isUnmarried = draft.maritalStatus == MaritalStatus.BELUM_MENIKAH
         binding.cardUnmarriedInfo.visibility = if (isUnmarried) View.VISIBLE else View.GONE
         binding.cardSpouse.visibility = if (isUnmarried) View.GONE else View.VISIBLE
-        binding.cardChildren.visibility = if (isUnmarried) View.GONE else View.VISIBLE
 
         binding.tvSpouseTitle.text = if (draft.gender == Gender.LAKI_LAKI) {
             "Kondisi Istri Saat Pewaris Wafat"
@@ -86,17 +85,28 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
                 spouseCondition = SpouseCondition.MASIH_HIDUP,
                 jumlahIstri = if (draft.gender == Gender.LAKI_LAKI) draft.jumlahIstri.coerceIn(1, 4) else 0
             )
-            renderSpouseSelection()
+            renderSpouseAndChildrenVisibility()
             saveDraft()
         }
         binding.optSpouseCeraiHidup.setOnClickListener {
             draft = draft.copy(spouseCondition = SpouseCondition.CERAI_HIDUP, jumlahIstri = 0)
-            renderSpouseSelection()
+            renderSpouseAndChildrenVisibility()
             saveDraft()
         }
         binding.optSpouseCeraiMati.setOnClickListener {
             draft = draft.copy(spouseCondition = SpouseCondition.CERAI_MATI, jumlahIstri = 0)
-            renderSpouseSelection()
+            renderSpouseAndChildrenVisibility()
+            saveDraft()
+        }
+
+        val hasAnyChildren = draft.anakLakiLaki > 0 || draft.anakPerempuan > 0 ||
+            draft.cucuLakiLaki > 0 || draft.cucuPerempuan > 0
+        binding.swPunyaAnakDariPernikahan.isChecked = hasAnyChildren
+        binding.swPunyaAnakDariPernikahan.setOnCheckedChangeListener { _, isChecked ->
+            if (!isChecked) {
+                clearChildrenAndGrandchildren()
+            }
+            renderSpouseAndChildrenVisibility()
             saveDraft()
         }
 
@@ -111,7 +121,6 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             draft = draft.copy(jumlahIstri = value)
             saveDraft()
         }
-        renderSpouseSelection()
 
         bindCounter(
             row = binding.rowAnakLk,
@@ -119,6 +128,14 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             initial = draft.anakLakiLaki
         ) { value ->
             draft = draft.copy(anakLakiLaki = value)
+            if (value > 0) {
+                // Cucu automatically blocked by Anak Laki-laki
+                draft = draft.copy(cucuLakiLaki = 0, cucuPerempuan = 0)
+                binding.swAdaCucu.isChecked = false
+                setCounterDisplay(binding.rowCucuLk, 0)
+                setCounterDisplay(binding.rowCucuPr, 0)
+            }
+            updateGrandchildrenVisibility()
             saveDraft()
         }
 
@@ -132,17 +149,13 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         }
 
         val hasGrandchildren = draft.cucuLakiLaki > 0 || draft.cucuPerempuan > 0
-        binding.swAdaCucu.isChecked = hasGrandchildren
-        binding.containerGrandchildren.visibility = if (hasGrandchildren) View.VISIBLE else View.GONE
-
+        binding.swAdaCucu.isChecked = hasGrandchildren && draft.anakLakiLaki == 0
         binding.swAdaCucu.setOnCheckedChangeListener { _, isChecked ->
             binding.containerGrandchildren.visibility = if (isChecked) View.VISIBLE else View.GONE
             if (!isChecked) {
                 draft = draft.copy(cucuLakiLaki = 0, cucuPerempuan = 0)
-                binding.rowCucuLk.tvCounterValue.text = "0"
-                binding.rowCucuPr.tvCounterValue.text = "0"
-                updateCounterColor(binding.rowCucuLk, 0)
-                updateCounterColor(binding.rowCucuPr, 0)
+                setCounterDisplay(binding.rowCucuLk, 0)
+                setCounterDisplay(binding.rowCucuPr, 0)
                 saveDraft()
             }
         }
@@ -166,23 +179,62 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             draft = draft.copy(cucuPerempuan = value)
             saveDraft()
         }
+
+        renderSpouseAndChildrenVisibility()
     }
 
-    private fun renderSpouseSelection() {
-        binding.optSpouseHidup.isSelected = draft.spouseCondition == SpouseCondition.MASIH_HIDUP
+    private fun clearChildrenAndGrandchildren() {
+        draft = draft.copy(
+            anakLakiLaki = 0,
+            anakPerempuan = 0,
+            cucuLakiLaki = 0,
+            cucuPerempuan = 0
+        )
+        setCounterDisplay(binding.rowAnakLk, 0)
+        setCounterDisplay(binding.rowAnakPr, 0)
+        setCounterDisplay(binding.rowCucuLk, 0)
+        setCounterDisplay(binding.rowCucuPr, 0)
+        binding.swAdaCucu.isChecked = false
+    }
+
+    private fun renderSpouseAndChildrenVisibility() {
+        val isUnmarried = draft.maritalStatus == MaritalStatus.BELUM_MENIKAH
+        if (isUnmarried) {
+            binding.cardChildren.visibility = View.GONE
+            return
+        }
+
+        val spouseLiving = draft.spouseCondition == SpouseCondition.MASIH_HIDUP
+        binding.optSpouseHidup.isSelected = spouseLiving
         binding.optSpouseCeraiHidup.isSelected = draft.spouseCondition == SpouseCondition.CERAI_HIDUP
         binding.optSpouseCeraiMati.isSelected =
             draft.spouseCondition == SpouseCondition.CERAI_MATI ||
             draft.spouseCondition == SpouseCondition.TIDAK_ADA
 
-        val showWifeCount = draft.gender == Gender.LAKI_LAKI &&
-            draft.maritalStatus == MaritalStatus.SUDAH_MENIKAH &&
-            draft.spouseCondition == SpouseCondition.MASIH_HIDUP
+        val showWifeCount = draft.gender == Gender.LAKI_LAKI && spouseLiving
         binding.containerWifeCount.visibility = if (showWifeCount) View.VISIBLE else View.GONE
         if (showWifeCount) {
             val count = draft.jumlahIstri.coerceIn(1, 4)
-            binding.rowJumlahIstri.tvCounterValue.text = count.toString()
-            updateCounterColor(binding.rowJumlahIstri, count)
+            setCounterDisplay(binding.rowJumlahIstri, count)
+        }
+
+        // Conditional Children menu: automatically open if spouse is living;
+        // if divorced/predeceased, show clean toggle so Children only appear when relevant.
+        binding.containerAskChildrenFromPastMarriage.visibility = if (spouseLiving) View.GONE else View.VISIBLE
+        val showChildren = spouseLiving || binding.swPunyaAnakDariPernikahan.isChecked
+        binding.cardChildren.visibility = if (showChildren) View.VISIBLE else View.GONE
+
+        if (showChildren) {
+            updateGrandchildrenVisibility()
+        }
+    }
+
+    private fun updateGrandchildrenVisibility() {
+        val blockedBySon = draft.anakLakiLaki > 0
+        binding.tvCucuMahjubInfo.visibility = if (blockedBySon) View.VISIBLE else View.GONE
+        binding.containerGrandchildrenWrapper.visibility = if (blockedBySon) View.GONE else View.VISIBLE
+        if (!blockedBySon) {
+            binding.containerGrandchildren.visibility = if (binding.swAdaCucu.isChecked) View.VISIBLE else View.GONE
         }
     }
 
@@ -241,21 +293,43 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         val showKakek = !draft.ayahHidup
         val showNenekIbu = !draft.ibuHidup
         val showNenekAyah = !draft.ibuHidup && !draft.ayahHidup
+        val showAny = showKakek || showNenekIbu || showNenekAyah
 
         binding.swKakekHidup.visibility = if (showKakek) View.VISIBLE else View.GONE
         binding.swNenekIbuHidup.visibility = if (showNenekIbu) View.VISIBLE else View.GONE
         binding.swNenekAyahHidup.visibility = if (showNenekAyah) View.VISIBLE else View.GONE
-        binding.cardGrandparents.visibility =
-            if (showKakek || showNenekIbu || showNenekAyah) View.VISIBLE else View.GONE
+        binding.cardGrandparents.visibility = if (showAny) View.VISIBLE else View.GONE
+        binding.tvGrandparentsMahjubInfo.visibility = if (showAny) View.GONE else View.VISIBLE
     }
 
     private fun setupSubStep3() {
+        binding.swHasTwoOrMoreBlockedSiblings.setOnCheckedChangeListener { _, isChecked ->
+            if (isSiblingsRootBlocked()) {
+                // Record 2 blocked siblings so FaraidCalculator applies QS. An-Nisa: 11 (Ibu 1/3 -> 1/6)
+                draft = draft.copy(
+                    saudaraKandungLaki = if (isChecked) 2 else 0,
+                    saudaraKandungPerempuan = 0,
+                    saudaraSeayahLaki = 0,
+                    saudaraSeayahPerempuan = 0,
+                    saudaraSeibuLaki = 0,
+                    saudaraSeibuPerempuan = 0
+                )
+                saveDraft()
+            }
+        }
+
         bindCounter(
             row = binding.rowSdrKandungLk,
             title = "Saudara Kandung Laki-laki",
             initial = draft.saudaraKandungLaki
         ) { value ->
             draft = draft.copy(saudaraKandungLaki = value)
+            if (value > 0) {
+                draft = draft.copy(saudaraSeayahLaki = 0, saudaraSeayahPerempuan = 0)
+                setCounterDisplay(binding.rowSdrSeayahLk, 0)
+                setCounterDisplay(binding.rowSdrSeayahPr, 0)
+            }
+            updateSiblingsConditionalVisibility()
             saveDraft()
         }
 
@@ -305,6 +379,73 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         }
     }
 
+    private fun isSiblingsRootBlocked(): Boolean {
+        val activeCucuLk = if (draft.anakLakiLaki > 0) 0 else draft.cucuLakiLaki
+        return draft.ayahHidup || draft.kakekHidup || draft.anakLakiLaki > 0 || activeCucuLk > 0
+    }
+
+    private fun updateSiblingsConditionalVisibility() {
+        val rootBlocked = isSiblingsRootBlocked()
+        if (rootBlocked) {
+            binding.cardSiblingsMahjubAll.visibility = View.VISIBLE
+            binding.containerActiveSiblings.visibility = View.GONE
+
+            val blockers = buildList {
+                if (draft.ayahHidup) add("Ayah")
+                if (!draft.ayahHidup && draft.kakekHidup) add("Kakek")
+                if (draft.anakLakiLaki > 0) add("Anak Laki-laki")
+                if (draft.anakLakiLaki == 0 && draft.cucuLakiLaki > 0) add("Cucu Laki-laki")
+            }.joinToString(", ")
+
+            binding.tvSiblingsBlockedExplanation.text =
+                "Menu saudara otomatis disembunyikan karena seluruh saudara terhalang (Mahjub) oleh $blockers."
+
+            // If Mother is alive and no descendants yet, >= 2 siblings still reduce Ibu from 1/3 to 1/6
+            val hasDescendants = draft.anakLakiLaki > 0 || draft.anakPerempuan > 0 ||
+                draft.cucuLakiLaki > 0 || draft.cucuPerempuan > 0
+            val needMotherSafeguard = draft.ibuHidup && !hasDescendants
+            binding.containerMotherTwoSiblingsToggle.visibility =
+                if (needMotherSafeguard) View.VISIBLE else View.GONE
+
+            if (needMotherSafeguard) {
+                val totalSibs = draft.saudaraKandungLaki + draft.saudaraKandungPerempuan +
+                    draft.saudaraSeayahLaki + draft.saudaraSeayahPerempuan +
+                    draft.saudaraSeibuLaki + draft.saudaraSeibuPerempuan
+                binding.swHasTwoOrMoreBlockedSiblings.isChecked = totalSibs >= 2
+            } else {
+                // Clean up unused blocked sibling counts
+                draft = draft.copy(
+                    saudaraKandungLaki = 0,
+                    saudaraKandungPerempuan = 0,
+                    saudaraSeayahLaki = 0,
+                    saudaraSeayahPerempuan = 0,
+                    saudaraSeibuLaki = 0,
+                    saudaraSeibuPerempuan = 0
+                )
+            }
+            return
+        }
+
+        binding.cardSiblingsMahjubAll.visibility = View.GONE
+        binding.containerActiveSiblings.visibility = View.VISIBLE
+
+        // Saudara Seayah hidden when Saudara Kandung Laki-laki > 0
+        val seayahBlocked = draft.saudaraKandungLaki > 0
+        binding.cardSdrSeayah.visibility = if (seayahBlocked) View.GONE else View.VISIBLE
+        binding.tvSdrSeayahMahjubInfo.visibility = if (seayahBlocked) View.VISIBLE else View.GONE
+
+        // Saudara Seibu hidden whenever Pewaris has any descendants (non-Kalalah)
+        val hasAnyDescendant = draft.anakLakiLaki > 0 || draft.anakPerempuan > 0 ||
+            draft.cucuLakiLaki > 0 || draft.cucuPerempuan > 0
+        binding.cardSdrSeibu.visibility = if (hasAnyDescendant) View.GONE else View.VISIBLE
+        binding.tvSdrSeibuMahjubInfo.visibility = if (hasAnyDescendant) View.VISIBLE else View.GONE
+        if (hasAnyDescendant) {
+            draft = draft.copy(saudaraSeibuLaki = 0, saudaraSeibuPerempuan = 0)
+            setCounterDisplay(binding.rowSdrSeibuLk, 0)
+            setCounterDisplay(binding.rowSdrSeibuPr, 0)
+        }
+    }
+
     private fun bindCounter(
         row: ViewCounterRowBinding,
         title: String,
@@ -322,29 +463,29 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             row.tvCounterSubtitle.visibility = View.VISIBLE
             row.tvCounterSubtitle.text = subtitle
         }
-        row.tvCounterValue.text = count.toString()
-        updateCounterColor(row, count)
+        setCounterDisplay(row, count)
 
         row.btnDecrement.setOnClickListener {
-            if (count > min) {
-                count--
-                row.tvCounterValue.text = count.toString()
-                updateCounterColor(row, count)
+            val current = row.tvCounterValue.text.toString().toIntOrNull() ?: count
+            if (current > min) {
+                count = current - 1
+                setCounterDisplay(row, count)
                 onChanged(count)
             }
         }
 
         row.btnIncrement.setOnClickListener {
-            if (count < max) {
-                count++
-                row.tvCounterValue.text = count.toString()
-                updateCounterColor(row, count)
+            val current = row.tvCounterValue.text.toString().toIntOrNull() ?: count
+            if (current < max) {
+                count = current + 1
+                setCounterDisplay(row, count)
                 onChanged(count)
             }
         }
     }
 
-    private fun updateCounterColor(row: ViewCounterRowBinding, count: Int) {
+    private fun setCounterDisplay(row: ViewCounterRowBinding, count: Int) {
+        row.tvCounterValue.text = count.toString()
         val colorRes = if (count > 0) R.color.emerald_primary else R.color.text_muted
         row.tvCounterValue.setTextColor(ContextCompat.getColor(this, colorRes))
     }
@@ -362,20 +503,17 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             1 -> {
                 binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Pasangan & Keturunan"
                 binding.btnLanjut.text = "Lanjut: Orang Tua  →"
+                renderSpouseAndChildrenVisibility()
             }
             2 -> {
                 binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Orang Tua & Leluhur"
                 binding.btnLanjut.text = "Lanjut: Saudara  →"
+                updateGrandparentsVisibility()
             }
             3 -> {
                 binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Saudara Pewaris"
                 binding.btnLanjut.text = "Lanjut ke Data Harta  →"
-                val blockedByParentsOrSons = draft.ayahHidup || draft.anakLakiLaki > 0
-                binding.tvSiblingSmartHint.text = if (blockedByParentsOrSons) {
-                    "Catatan: Saudara akan terhalang (Mahjub) karena ada Ayah/Anak Laki-laki, namun jika jumlah saudara ≥ 2 orang, bagian Ibu tetap berkurang dari 1/3 menjadi 1/6."
-                } else {
-                    "Isi jumlah saudara yang masih hidup saat pewaris wafat (biarkan 0 jika tidak ada)."
-                }
+                updateSiblingsConditionalVisibility()
             }
         }
 

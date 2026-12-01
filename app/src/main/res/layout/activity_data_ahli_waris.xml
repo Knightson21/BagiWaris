@@ -162,7 +162,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="Bagian pasangan dan keturunan otomatis dilewati. Lanjutkan ke tab Orang Tua."
+                        android:text="Menu pasangan, anak, dan cucu otomatis disembunyikan karena pewaris belum menikah. Lanjutkan ke tab Orang Tua."
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
                 </LinearLayout>
@@ -206,7 +206,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:text="Berhak menerima bagian waris"
+                            android:text="Berhak menerima bagian waris (QS. An-Nisa: 12)"
                             android:textColor="@color/emerald_primary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -294,9 +294,34 @@
                             android:id="@+id/rowJumlahIstri"
                             layout="@layout/view_counter_row" />
                     </LinearLayout>
+
+                    <!-- Conditional toggle for children when spouse is divorced/predeceased -->
+                    <LinearLayout
+                        android:id="@+id/containerAskChildrenFromPastMarriage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginBottom="6dp"
+                            android:background="@color/divider_light" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/swPunyaAnakDariPernikahan"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Pewaris meninggalkan anak kandung?"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
 
-                <!-- Children Card -->
+                <!-- Children Card (conditionally shown!) -->
                 <LinearLayout
                     android:id="@+id/cardChildren"
                     android:layout_width="match_parent"
@@ -325,48 +350,68 @@
                         android:id="@+id/rowAnakPr"
                         layout="@layout/view_counter_row" />
 
-                    <!-- Expandable Grandchildren Toggle (only relevant if Anak Lk == 0) -->
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginVertical="8dp"
-                        android:background="@color/divider_light" />
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/swAdaCucu"
+                    <!-- Info when Grandchildren are auto-hidden because Anak Laki-laki > 0 -->
+                    <TextView
+                        android:id="@+id/tvCucuMahjubInfo"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Ada cucu dari anak laki-laki?"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="13.5sp" />
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_info_banner"
+                        android:padding="10dp"
+                        android:text="Menu Cucu otomatis disembunyikan karena terhalang (Mahjub) oleh keberadaan Anak Laki-laki."
+                        android:textColor="@color/status_warn"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
 
+                    <!-- Grandchildren section (ONLY visible when Anak Laki-laki == 0!) -->
                     <LinearLayout
-                        android:id="@+id/containerGrandchildren"
+                        android:id="@+id/containerGrandchildrenWrapper"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:visibility="gone">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="4dp"
-                            android:text="Khusus cucu yang lahir dari anak laki-laki (otomatis terhalang bila masih ada Anak Laki-laki)."
-                            android:textColor="@color/text_muted"
-                            android:textSize="12sp" />
-
-                        <include
-                            android:id="@+id/rowCucuLk"
-                            layout="@layout/view_counter_row" />
+                        android:orientation="vertical">
 
                         <View
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
+                            android:layout_marginVertical="8dp"
                             android:background="@color/divider_light" />
 
-                        <include
-                            android:id="@+id/rowCucuPr"
-                            layout="@layout/view_counter_row" />
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/swAdaCucu"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Ada cucu dari anak laki-laki yang telah wafat?"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13.5sp" />
+
+                        <LinearLayout
+                            android:id="@+id/containerGrandchildren"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="4dp"
+                                android:text="Khusus cucu dari jalur anak laki-laki (cucu dari anak perempuan bukan ahli waris faraid)."
+                                android:textColor="@color/text_muted"
+                                android:textSize="12sp" />
+
+                            <include
+                                android:id="@+id/rowCucuLk"
+                                layout="@layout/view_counter_row" />
+
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:background="@color/divider_light" />
+
+                            <include
+                                android:id="@+id/rowCucuPr"
+                                layout="@layout/view_counter_row" />
+                        </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -397,7 +442,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:layout_marginBottom="10dp"
-                        android:text="Aktifkan jika masih hidup saat pewaris wafat."
+                        android:text="Aktifkan jika masih hidup saat pewaris wafat. Menu Kakek/Nenek akan muncul otomatis bila Ayah/Ibu telah wafat."
                         android:textColor="@color/text_muted"
                         android:textSize="12.5sp" />
 
@@ -427,6 +472,19 @@
                         android:textStyle="bold" />
                 </LinearLayout>
 
+                <!-- Info when both parents alive -->
+                <TextView
+                    android:id="@+id/tvGrandparentsMahjubInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_info_banner"
+                    android:padding="12dp"
+                    android:text="Menu Kakek &amp; Nenek otomatis disembunyikan karena Ayah dan Ibu masih hidup (menghalangi Kakek &amp; Nenek)."
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12.5sp"
+                    android:visibility="gone" />
+
                 <!-- Smart Grandparents Card: Only shown when Ayah or Ibu has passed away! -->
                 <LinearLayout
                     android:id="@+id/cardGrandparents"
@@ -441,14 +499,14 @@
                         style="@style/BagiWaris.SectionTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Kakek &amp; Nenek (Opsional)" />
+                        android:text="Kakek &amp; Nenek yang Masih Hidup" />
 
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:layout_marginBottom="8dp"
-                        android:text="Aktifkan hanya jika masih hidup saat pewaris wafat."
+                        android:text="Hanya menampilkan kakek/nenek yang berpeluang mewarisi."
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -489,98 +547,198 @@
                 android:orientation="vertical"
                 android:visibility="gone">
 
-                <TextView
-                    android:id="@+id/tvSiblingSmartHint"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp"
-                    android:background="@drawable/bg_info_banner"
-                    android:padding="12dp"
-                    android:text="Isi jumlah saudara yang masih hidup (biarkan 0 jika tidak ada). Keberadaan ≥ 2 saudara tetap memengaruhi bagian Ibu dari 1/3 menjadi 1/6."
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12.5sp" />
-
+                <!-- Shown when ALL siblings are blocked by Ayah/Kakek/Anak Lk/Cucu Lk -->
                 <LinearLayout
+                    android:id="@+id/cardSiblingsMahjubAll"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_card_clean"
                     android:orientation="vertical"
-                    android:padding="18dp">
+                    android:padding="18dp"
+                    android:visibility="gone">
 
                     <TextView
-                        style="@style/BagiWaris.SectionTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Saudara Kandung (Seayah &amp; Seibu)" />
+                        android:background="@drawable/bg_badge_gold"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
+                        android:text="OTOMATIS TERHALANG (MAHJUB)"
+                        android:textColor="@color/status_warn"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
 
-                    <include
-                        android:id="@+id/rowSdrKandungLk"
-                        layout="@layout/view_counter_row" />
-
-                    <View
+                    <TextView
+                        android:id="@+id/tvSiblingsBlockedExplanation"
                         android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/divider_light" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:lineSpacingMultiplier="1.35"
+                        android:text="Menu saudara disembunyikan karena seluruh saudara terhalang oleh Ayah / Anak Laki-laki."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13.5sp" />
 
-                    <include
-                        android:id="@+id/rowSdrKandungPr"
-                        layout="@layout/view_counter_row" />
+                    <!-- Fiqh Safeguard: If Ibu is alive, >= 2 blocked siblings still reduce Ibu 1/3 -> 1/6! -->
+                    <LinearLayout
+                        android:id="@+id/containerMotherTwoSiblingsToggle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginBottom="10dp"
+                            android:background="@color/divider_light" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/swHasTwoOrMoreBlockedSiblings"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Apakah pewaris memiliki ≥ 2 saudara?"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Dalil QS. An-Nisa: 11 — meski saudara terhalang, keberadaan ≥ 2 saudara tetap menurunkan bagian Ibu dari 1/3 menjadi 1/6."
+                            android:textColor="@color/text_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </LinearLayout>
 
+                <!-- Active Siblings Container (only shown when NOT blocked by root blockers) -->
                 <LinearLayout
+                    android:id="@+id/containerActiveSiblings"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card_clean"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                    android:orientation="vertical">
 
                     <TextView
-                        style="@style/BagiWaris.SectionTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Saudara Seayah (Lain Ibu)" />
-
-                    <include
-                        android:id="@+id/rowSdrSeayahLk"
-                        layout="@layout/view_counter_row" />
-
-                    <View
+                        android:id="@+id/tvSiblingSmartHint"
                         android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/divider_light" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/bg_info_banner"
+                        android:padding="12dp"
+                        android:text="Isi jumlah saudara yang masih hidup saat pewaris wafat (biarkan 0 jika tidak ada)."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12.5sp" />
 
-                    <include
-                        android:id="@+id/rowSdrSeayahPr"
-                        layout="@layout/view_counter_row" />
-                </LinearLayout>
+                    <LinearLayout
+                        android:id="@+id/cardSdrKandung"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_card_clean"
+                        android:orientation="vertical"
+                        android:padding="18dp">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_card_clean"
-                    android:orientation="vertical"
-                    android:padding="18dp">
+                        <TextView
+                            style="@style/BagiWaris.SectionTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Saudara Kandung (Seayah &amp; Seibu)" />
+
+                        <include
+                            android:id="@+id/rowSdrKandungLk"
+                            layout="@layout/view_counter_row" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/divider_light" />
+
+                        <include
+                            android:id="@+id/rowSdrKandungPr"
+                            layout="@layout/view_counter_row" />
+                    </LinearLayout>
 
                     <TextView
-                        style="@style/BagiWaris.SectionTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Saudara Seibu (Lain Ayah)" />
-
-                    <include
-                        android:id="@+id/rowSdrSeibuLk"
-                        layout="@layout/view_counter_row" />
-
-                    <View
+                        android:id="@+id/tvSdrSeayahMahjubInfo"
                         android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="@color/divider_light" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_info_banner"
+                        android:padding="10dp"
+                        android:text="Menu Saudara Seayah disembunyikan karena terhalang (Mahjub) oleh Saudara Kandung Laki-laki."
+                        android:textColor="@color/status_warn"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
 
-                    <include
-                        android:id="@+id/rowSdrSeibuPr"
-                        layout="@layout/view_counter_row" />
+                    <LinearLayout
+                        android:id="@+id/cardSdrSeayah"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_card_clean"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            style="@style/BagiWaris.SectionTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Saudara Seayah (Lain Ibu)" />
+
+                        <include
+                            android:id="@+id/rowSdrSeayahLk"
+                            layout="@layout/view_counter_row" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/divider_light" />
+
+                        <include
+                            android:id="@+id/rowSdrSeayahPr"
+                            layout="@layout/view_counter_row" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvSdrSeibuMahjubInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_info_banner"
+                        android:padding="10dp"
+                        android:text="Menu Saudara Seibu disembunyikan karena pewaris memiliki keturunan (Saudara Seibu hanya mewarisi pada kondisi Kalalah)."
+                        android:textColor="@color/status_warn"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/cardSdrSeibu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_card_clean"
+                        android:orientation="vertical"
+                        android:padding="18dp">
+
+                        <TextView
+                            style="@style/BagiWaris.SectionTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Saudara Seibu (Lain Ayah — Kalalah)" />
+
+                        <include
+                            android:id="@+id/rowSdrSeibuLk"
+                            layout="@layout/view_counter_row" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:background="@color/divider_light" />
+
+                        <include
+                            android:id="@+id/rowSdrSeibuPr"
+                            layout="@layout/view_counter_row" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
 

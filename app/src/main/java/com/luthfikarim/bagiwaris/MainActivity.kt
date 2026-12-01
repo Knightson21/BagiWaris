@@ -37,6 +37,10 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, KalkulatorDataPewaris::class.java))
         }
 
+        binding.cardTirkahWorkspace.setOnClickListener {
+            startActivity(Intent(this, com.luthfikarim.bagiwaris.ui.tirkah.TirkahWorkspaceActivity::class.java))
+        }
+
         binding.cardPanduan.setOnClickListener {
             startActivity(Intent(this, PanduanFaraidActivity::class.java))
         }

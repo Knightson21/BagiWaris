@@ -13,6 +13,16 @@
         android:theme="@style/Theme.BagiWaris"
         tools:targetApi="31">
 
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <activity
             android:name=".SplashScreenActivity"
             android:exported="true"
@@ -70,6 +80,12 @@
             android:name=".RiwayatActivity"
             android:exported="false"
             android:label="@string/title_activity_riwayat" />
+
+        <activity
+            android:name=".ui.tirkah.TirkahWorkspaceActivity"
+            android:exported="false"
+            android:label="Distribusi Aset Tirkah"
+            android:windowSoftInputMode="adjustResize" />
 
     </application>
 
