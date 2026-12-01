@@ -3,36 +3,67 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Core Black & Gold Islamic Palette -->
-    <color name="bg_obsidian">#FF0B0C0E</color>
-    <color name="surface_card">#E615171B</color>
-    <color name="surface_card_elevated">#F01D2026</color>
-    <color name="surface_input">#FF1E2228</color>
+    <!-- Modern Bright Islamic Emerald & Warm Gold Palette -->
+    <color name="bg_canvas">#FFF4F7F5</color>
+    <color name="surface_white">#FFFFFFFF</color>
+    <color name="surface_subtle">#FFF0F4F2</color>
+    <color name="border_subtle">#FFE0E7E3</color>
+    <color name="divider_light">#FFEDF1EF</color>
 
-    <color name="gold_primary">#FFF2C94C</color>
-    <color name="gold_accent">#FFD4AF37</color>
-    <color name="gold_deep">#FFB8860B</color>
-    <color name="gold_border">#59D4AF37</color>
-    <color name="gold_tint_bg">#24F2C94C</color>
+    <!-- Primary Emerald -->
+    <color name="emerald_primary">#FF0F5E47</color>
+    <color name="emerald_dark">#FF0A4332</color>
+    <color name="emerald_light">#FF188062</color>
+    <color name="emerald_soft_bg">#FFE8F5F0</color>
+    <color name="emerald_border">#FF84C9B1</color>
 
-    <color name="text_primary">#FFF8F9FA</color>
-    <color name="text_secondary">#FFB8BEC8</color>
-    <color name="text_muted">#FF7E8694</color>
-    <color name="text_on_gold">#FF121212</color>
+    <!-- Warm Islamic Gold -->
+    <color name="gold_primary">#FFC8921A</color>
+    <color name="gold_bright">#FFF2C94C</color>
+    <color name="gold_soft_bg">#FFFFF8E5</color>
+    <color name="gold_border">#FFEAD18A</color>
 
-    <!-- Semantic Colors -->
-    <color name="emerald">#FF2ECC71</color>
-    <color name="emerald_bg">#262ECC71</color>
-    <color name="amber_warn">#FFFFB74D</color>
-    <color name="amber_bg">#26FFB74D</color>
-    <color name="coral_danger">#FFEF5350</color>
-    <color name="coral_bg">#26EF5350</color>
-    <color name="sky_info">#FF4FC3F7</color>
-    <color name="lavender_accent">#FFBA68C8</color>
+    <!-- Typography (High Contrast > 12:1 on white/canvas) -->
+    <color name="text_primary">#FF16221E</color>
+    <color name="text_secondary">#FF4E5F59</color>
+    <color name="text_muted">#FF7E908A</color>
+    <color name="text_on_emerald">#FFFFFFFF</color>
+    <color name="text_on_emerald_muted">#FFD4EBE3</color>
 
-    <!-- Legacy compatibility aliases -->
-    <color name="primary_color">#FF2ECC71</color>
-    <color name="secondary_color">#FFF2C94C</color>
-    <color name="highlight_color">#FF4FC3F7</color>
-    <color name="highlight_color_faded">#F8E91EAF</color>
+    <!-- Semantic & Chart Colors -->
+    <color name="status_success">#FF15803D</color>
+    <color name="status_success_bg">#FFE6F7EC</color>
+    <color name="status_warn">#FFB45309</color>
+    <color name="status_warn_bg">#FFFEF3C7</color>
+    <color name="status_danger">#FFC62828</color>
+    <color name="status_danger_bg">#FFFEECEC</color>
+
+    <color name="chart_1">#FF0F5E47</color>
+    <color name="chart_2">#FFC8921A</color>
+    <color name="chart_3">#FF2563EB</color>
+    <color name="chart_4">#FF7C3AED</color>
+    <color name="chart_5">#FFEA580C</color>
+    <color name="chart_6">#FF0891B2</color>
+
+    <!-- Legacy aliases kept for compatibility -->
+    <color name="primary_color">#FF0F5E47</color>
+    <color name="secondary_color">#FFC8921A</color>
+    <color name="highlight_color">#FF2563EB</color>
+    <color name="highlight_color_faded">#FFF0F4F2</color>
+    <color name="bg_obsidian">#FF0A4332</color>
+    <color name="surface_card">#FFFFFFFF</color>
+    <color name="surface_card_elevated">#FFFFFFFF</color>
+    <color name="surface_input">#FFF4F7F5</color>
+    <color name="gold_accent">#FFC8921A</color>
+    <color name="gold_deep">#FFA47412</color>
+    <color name="gold_tint_bg">#FFFFF8E5</color>
+    <color name="text_on_gold">#FF16221E</color>
+    <color name="emerald">#FF0F5E47</color>
+    <color name="emerald_bg">#FFE8F5F0</color>
+    <color name="amber_warn">#FFB45309</color>
+    <color name="amber_bg">#FFFEF3C7</color>
+    <color name="coral_danger">#FFC62828</color>
+    <color name="coral_bg">#FFFEECEC</color>
+    <color name="sky_info">#FF2563EB</color>
+    <color name="lavender_accent">#FF7C3AED</color>
 </resources>

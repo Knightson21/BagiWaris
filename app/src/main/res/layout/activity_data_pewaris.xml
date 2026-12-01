@@ -4,27 +4,72 @@
     android:id="@+id/root_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_obsidian">
+    android:background="@color/bg_canvas">
 
-    <ImageView
+    <!-- Top Emerald App Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_emerald"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/bg2" />
+        app:layout_constraintTop_toTopOf="parent">
 
-    <View
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@drawable/bg_scrim_dark"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnBackTop"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_back"
+                android:padding="8dp"
+                app:srcCompat="@drawable/ic_arrow_back"
+                app:tint="@color/white" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Data Pewaris"
+                    android:textColor="@color/white"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Langkah 1 dari 4"
+                    android:textColor="@color/text_on_emerald_muted"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <ProgressBar
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="5dp"
+            android:layout_marginTop="12dp"
+            android:max="100"
+            android:progress="25"
+            android:progressBackgroundTint="#40FFFFFF"
+            android:progressTint="@color/gold_bright" />
+    </LinearLayout>
 
     <ScrollView
         android:layout_width="0dp"
@@ -33,63 +78,31 @@
         app:layout_constraintBottom_toTopOf="@+id/bottomBar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/topBar">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
-            android:paddingTop="24dp"
+            android:paddingTop="18dp"
             android:paddingBottom="24dp">
 
-            <!-- Step Header -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_badge_gold"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="4dp"
-                android:text="LANGKAH 1 DARI 4"
-                android:textColor="@color/gold_primary"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/umum"
-                android:text="Data Pewaris"
-                android:textColor="@color/white"
-                android:textSize="28sp"
-                android:textStyle="bold" />
-
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Masukkan identitas almarhum / almarhumah yang hartanya akan dibagikan."
+                android:background="@drawable/bg_info_banner"
+                android:padding="12dp"
+                android:text="Pewaris adalah almarhum / almarhumah yang meninggalkan harta warisan."
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
-
-            <!-- Progress bar -->
-            <ProgressBar
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="6dp"
-                android:layout_marginTop="14dp"
-                android:max="100"
-                android:progress="25"
-                android:progressTint="@color/gold_primary"
-                android:progressBackgroundTint="@color/surface_input" />
 
             <!-- Name Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_card_dark"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_card_clean"
                 android:orientation="vertical"
                 android:padding="18dp">
 
@@ -97,29 +110,37 @@
                     style="@style/BagiWaris.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/label_name" />
+                    android:text="Nama Pewaris" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Opsional — boleh dikosongkan jika hanya simulasi"
+                    android:textColor="@color/text_muted"
+                    android:textSize="12sp" />
 
                 <EditText
                     android:id="@+id/etNamaPewaris"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_input_dark"
-                    android:hint="@string/hint_name"
+                    android:background="@drawable/bg_input_field"
+                    android:hint="Contoh: H. Ahmad Fauzi"
                     android:importantForAutofill="no"
                     android:inputType="textPersonName|textCapWords"
                     android:paddingHorizontal="14dp"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textColorHint="@color/text_muted"
-                    android:textSize="16sp" />
+                    android:textSize="15sp" />
             </LinearLayout>
 
-            <!-- Gender Card -->
+            <!-- Gender Selection Cards -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_card_dark"
+                android:background="@drawable/bg_card_clean"
                 android:orientation="vertical"
                 android:padding="18dp">
 
@@ -127,37 +148,96 @@
                     style="@style/BagiWaris.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/label_gender" />
+                    android:text="Jenis Kelamin Pewaris" />
 
-                <RadioGroup
-                    android:id="@+id/rgGender"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="vertical">
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
 
-                    <RadioButton
-                        android:id="@+id/rbLakiLaki"
-                        style="@style/BagiWaris.RadioButton"
-                        android:layout_width="match_parent"
+                    <LinearLayout
+                        android:id="@+id/optLakiLaki"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/gender_male" />
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_option_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="16dp">
 
-                    <RadioButton
-                        android:id="@+id/rbPerempuan"
-                        style="@style/BagiWaris.RadioButton"
-                        android:layout_width="match_parent"
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="👨"
+                            android:textSize="26sp" />
+
+                        <TextView
+                            android:id="@+id/tvOptLaki"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Laki-laki"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="(Almarhum)"
+                            android:textColor="@color/text_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/optPerempuan"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/gender_female" />
-                </RadioGroup>
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_option_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="👩"
+                            android:textSize="26sp" />
+
+                        <TextView
+                            android:id="@+id/tvOptPerempuan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="Perempuan"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="(Almarhumah)"
+                            android:textColor="@color/text_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
 
-            <!-- Marital Status Card -->
+            <!-- Marital Status Selection Cards -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_card_dark"
+                android:background="@drawable/bg_card_clean"
                 android:orientation="vertical"
                 android:padding="18dp">
 
@@ -165,40 +245,94 @@
                     style="@style/BagiWaris.SectionTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/label_marital_status" />
+                    android:text="Status Pernikahan" />
 
-                <RadioGroup
-                    android:id="@+id/rgMaritalStatus"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:orientation="vertical">
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
 
-                    <RadioButton
-                        android:id="@+id/rbSudahMenikah"
-                        style="@style/BagiWaris.RadioButton"
-                        android:layout_width="match_parent"
+                    <LinearLayout
+                        android:id="@+id/optSudahMenikah"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/marital_status_married" />
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_option_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="16dp">
 
-                    <RadioButton
-                        android:id="@+id/rbBelumMenikah"
-                        style="@style/BagiWaris.RadioButton"
-                        android:layout_width="match_parent"
+                        <TextView
+                            android:id="@+id/tvOptSudahMenikah"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Sudah Menikah"
+                            android:textAlignment="center"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="Pernah / sedang menikah"
+                            android:textAlignment="center"
+                            android:textColor="@color/text_muted"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/optBelumMenikah"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/marital_status_single" />
-                </RadioGroup>
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_option_card"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="16dp">
+
+                        <TextView
+                            android:id="@+id/tvOptBelumMenikah"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Belum Menikah"
+                            android:textAlignment="center"
+                            android:textColor="@color/text_primary"
+                            android:textSize="14.5sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="Tanpa pasangan &amp; anak"
+                            android:textAlignment="center"
+                            android:textColor="@color/text_muted"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
             </LinearLayout>
 
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- Bottom Sticky Action Bar -->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/surface_card_elevated"
+        android:background="@color/surface_white"
+        android:elevation="8dp"
         android:orientation="horizontal"
         android:paddingHorizontal="20dp"
         android:paddingVertical="14dp"
@@ -207,33 +341,16 @@
         app:layout_constraintStart_toStartOf="parent">
 
         <TextView
-            android:id="@+id/btnKembali"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
-            android:background="@drawable/bg_button_outline"
-            android:clickable="true"
-            android:focusable="true"
-            android:gravity="center"
-            android:text="←  Kembali"
-            android:textColor="@color/gold_primary"
-            android:textSize="15sp"
-            android:textStyle="bold" />
-
-        <TextView
             android:id="@+id/btnLanjut"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_marginStart="8dp"
-            android:layout_weight="1.3"
-            android:background="@drawable/bg_button_gold"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_button_primary"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="Lanjut  →"
-            android:textColor="@color/text_on_gold"
-            android:textSize="15sp"
+            android:text="Lanjut ke Ahli Waris  →"
+            android:textColor="@color/white"
+            android:textSize="16sp"
             android:textStyle="bold" />
     </LinearLayout>
 

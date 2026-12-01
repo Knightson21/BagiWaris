@@ -35,7 +35,7 @@ class RiwayatActivity : AppCompatActivity() {
             insets
         }
 
-        binding.btnKembali.setOnClickListener { finish() }
+        binding.btnBackTop.setOnClickListener { finish() }
 
         binding.btnHapusSemua.setOnClickListener {
             val history = WarisSessionManager.getHistory(this)
@@ -73,7 +73,7 @@ class RiwayatActivity : AppCompatActivity() {
             val itemBinding = ItemHistoryBinding.inflate(inflater, binding.containerHistory, false)
             val result = FaraidCalculator.calculate(entry.input)
 
-            itemBinding.tvHistoryName.text = entry.input.namaPewaris.ifBlank { "Tanpa Nama" }
+            itemBinding.tvHistoryName.text = entry.input.namaPewaris.ifBlank { "Pewaris" }
             itemBinding.tvHistoryAmount.text =
                 FormatUtils.formatAmount(result.hartaBersih, entry.input.assetType)
 

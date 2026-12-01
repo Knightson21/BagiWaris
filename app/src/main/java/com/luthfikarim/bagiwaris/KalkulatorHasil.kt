@@ -40,12 +40,23 @@ class KalkulatorHasil : AppCompatActivity() {
 
     private val chartColors by lazy {
         listOf(
-            ContextCompat.getColor(this, R.color.gold_primary),
-            ContextCompat.getColor(this, R.color.emerald),
-            ContextCompat.getColor(this, R.color.sky_info),
-            ContextCompat.getColor(this, R.color.lavender_accent),
-            ContextCompat.getColor(this, R.color.amber_warn),
-            ContextCompat.getColor(this, R.color.coral_danger)
+            ContextCompat.getColor(this, R.color.gold_bright),
+            ContextCompat.getColor(this, R.color.chart_3),
+            ContextCompat.getColor(this, R.color.chart_5),
+            ContextCompat.getColor(this, R.color.chart_4),
+            ContextCompat.getColor(this, R.color.chart_6),
+            ContextCompat.getColor(this, R.color.emerald_light)
+        )
+    }
+
+    private val cardDotColors by lazy {
+        listOf(
+            ContextCompat.getColor(this, R.color.chart_1),
+            ContextCompat.getColor(this, R.color.chart_2),
+            ContextCompat.getColor(this, R.color.chart_3),
+            ContextCompat.getColor(this, R.color.chart_4),
+            ContextCompat.getColor(this, R.color.chart_5),
+            ContextCompat.getColor(this, R.color.chart_6)
         )
     }
 
@@ -107,21 +118,14 @@ class KalkulatorHasil : AppCompatActivity() {
             "$totalPeople orang"
         }
 
-        // Badge styling per special case
         binding.tvSpecialCaseBadge.text = result.specialCase.label.uppercase()
         when (result.specialCase) {
-            SpecialCase.NORMAL -> {
-                binding.tvSpecialCaseBadge.setBackgroundResource(R.drawable.bg_badge_emerald)
-                binding.tvSpecialCaseBadge.setTextColor(ContextCompat.getColor(this, R.color.emerald))
-            }
-            SpecialCase.BAITUL_MAL -> {
-                binding.tvSpecialCaseBadge.setBackgroundResource(R.drawable.bg_badge_red)
-                binding.tvSpecialCaseBadge.setTextColor(ContextCompat.getColor(this, R.color.coral_danger))
-            }
-            else -> {
-                binding.tvSpecialCaseBadge.setBackgroundResource(R.drawable.bg_badge_gold)
-                binding.tvSpecialCaseBadge.setTextColor(ContextCompat.getColor(this, R.color.gold_primary))
-            }
+            SpecialCase.NORMAL ->
+                binding.tvSpecialCaseBadge.setTextColor(ContextCompat.getColor(this, R.color.emerald_primary))
+            SpecialCase.BAITUL_MAL ->
+                binding.tvSpecialCaseBadge.setTextColor(ContextCompat.getColor(this, R.color.status_danger))
+            else ->
+                binding.tvSpecialCaseBadge.setTextColor(ContextCompat.getColor(this, R.color.status_warn))
         }
 
         if (!result.specialCaseNote.isNullOrBlank()) {
@@ -131,7 +135,7 @@ class KalkulatorHasil : AppCompatActivity() {
             binding.cardSpecialCaseNote.visibility = View.GONE
         }
 
-        // Render visual stacked proportion bar
+        // Stacked proportion bar inside Emerald hero card
         binding.proportionBarContainer.removeAllViews()
         result.shares.forEachIndexed { index, share ->
             val weight = share.percentage.toFloat().coerceAtLeast(1f)
@@ -147,16 +151,15 @@ class KalkulatorHasil : AppCompatActivity() {
             binding.proportionBarContainer.addView(segment)
         }
 
-        // Render heir share cards
         val inflater = LayoutInflater.from(this)
         binding.containerHeirShares.removeAllViews()
         result.shares.forEachIndexed { index, share ->
             val itemBinding = ItemHeirShareBinding.inflate(inflater, binding.containerHeirShares, false)
-            val color = chartColors[index % chartColors.size]
+            val dotColor = cardDotColors[index % cardDotColors.size]
 
             itemBinding.viewColorDot.background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL
-                setColor(color)
+                setColor(dotColor)
             }
 
             val displayTitle = if (share.count > 1 && !share.heirName.contains("orang")) {
@@ -181,7 +184,7 @@ class KalkulatorHasil : AppCompatActivity() {
             if (share.count > 1) {
                 itemBinding.tvPerPersonAmount.visibility = View.VISIBLE
                 itemBinding.tvPerPersonAmount.text =
-                    "Masing-masing: ${FormatUtils.formatAmount(share.perPersonAmount, asset)} (${share.perPersonFraction.toDisplayString()})"
+                    "Per Orang: ${FormatUtils.formatAmount(share.perPersonAmount, asset)} (${share.perPersonFraction.toDisplayString()})"
             } else {
                 itemBinding.tvPerPersonAmount.visibility = View.GONE
             }
@@ -190,7 +193,6 @@ class KalkulatorHasil : AppCompatActivity() {
             binding.containerHeirShares.addView(itemBinding.root)
         }
 
-        // Render blocked heirs (Mahjub)
         if (result.blockedHeirs.isNotEmpty()) {
             binding.sectionBlockedHeirs.visibility = View.VISIBLE
             binding.containerBlockedHeirs.removeAllViews()
@@ -206,17 +208,27 @@ class KalkulatorHasil : AppCompatActivity() {
         }
 
         if (alreadySaved) {
-            binding.btnSaveHistory.text = "Tersimpan ✓"
+            binding.tvSaveHistoryLabel.text = "Tersimpan ✓"
             binding.btnSaveHistory.isEnabled = false
+            binding.btnSaveHistory.alpha = 0.7f
         }
     }
 
     private fun setupActions() {
+        binding.btnBackTop.setOnClickListener { finish() }
+
+        // Allow quick editing of the current calculation without starting over
+        binding.btnEditDataTop.setOnClickListener {
+            WarisSessionManager.saveDraft(this, currentInput)
+            val intent = Intent(this, KalkulatorDataPewaris::class.java)
+            startActivity(intent)
+        }
+
         binding.btnShare.setOnClickListener {
             val report = FormatUtils.buildShareableReport(currentResult)
             val sendIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
-                putExtra(Intent.EXTRA_SUBJECT, "Hasil Perhitungan Waris - ${currentInput.namaPewaris}")
+                putExtra(Intent.EXTRA_SUBJECT, "Hasil Perhitungan Waris - ${currentInput.namaPewaris.ifBlank { "Pewaris" }}")
                 putExtra(Intent.EXTRA_TEXT, report)
             }
             startActivity(Intent.createChooser(sendIntent, "Bagikan Hasil Perhitungan Waris"))
@@ -233,9 +245,10 @@ class KalkulatorHasil : AppCompatActivity() {
             if (!alreadySaved) {
                 WarisSessionManager.saveToHistory(this, currentInput)
                 alreadySaved = true
-                binding.btnSaveHistory.text = "Tersimpan ✓"
+                binding.tvSaveHistoryLabel.text = "Tersimpan ✓"
                 binding.btnSaveHistory.isEnabled = false
-                Toast.makeText(this, "Berhasil disimpan ke Riwayat Perhitungan", Toast.LENGTH_SHORT).show()
+                binding.btnSaveHistory.alpha = 0.7f
+                Toast.makeText(this, "Disimpan ke Riwayat Perhitungan", Toast.LENGTH_SHORT).show()
             }
         }
 

@@ -4,27 +4,66 @@
     android:id="@+id/root_view"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_obsidian">
+    android:background="@color/bg_canvas">
 
-    <ImageView
+    <!-- Top Emerald App Bar -->
+    <LinearLayout
+        android:id="@+id/topBar"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@null"
-        android:scaleType="centerCrop"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_header_emerald"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/bg2" />
+        app:layout_constraintTop_toTopOf="parent">
 
-    <View
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:background="@drawable/bg_scrim_dark"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        <ImageButton
+            android:id="@+id/btnBackTop"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/action_back"
+            android:padding="8dp"
+            app:srcCompat="@drawable/ic_arrow_back"
+            app:tint="@color/white" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Hasil Pembagian Waris"
+                android:textColor="@color/white"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvPewarisSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Almarhum ..."
+                android:textColor="@color/text_on_emerald_muted"
+                android:textSize="12.5sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnEditDataTop"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Ubah Data"
+            android:padding="8dp"
+            app:srcCompat="@drawable/ic_edit"
+            app:tint="@color/white" />
+    </LinearLayout>
 
     <ScrollView
         android:layout_width="0dp"
@@ -33,88 +72,68 @@
         app:layout_constraintBottom_toTopOf="@+id/bottomBar"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        app:layout_constraintTop_toBottomOf="@+id/topBar">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
-            android:paddingTop="24dp"
+            android:paddingTop="18dp"
             android:paddingBottom="24dp">
 
-            <TextView
-                android:id="@+id/tvSpecialCaseBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_badge_emerald"
-                android:paddingHorizontal="12dp"
-                android:paddingVertical="4dp"
-                android:text="PEMBAGIAN NORMAL"
-                android:textColor="@color/emerald"
-                android:textSize="11sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/umum"
-                android:text="Hasil Perhitungan Waris"
-                android:textColor="@color/white"
-                android:textSize="26sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvPewarisSubtitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Almarhum ..."
-                android:textColor="@color/text_secondary"
-                android:textSize="14sp" />
-
-            <!-- Hero Net Estate + Asal Masalah Card -->
+            <!-- Hero Emerald Result Summary Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_card_gold"
+                android:background="@drawable/bg_card_emerald"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
+
+                <TextView
+                    android:id="@+id/tvSpecialCaseBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_logo_badge"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="4dp"
+                    android:text="PEMBAGIAN NORMAL"
+                    android:textColor="@color/emerald_primary"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="TOTAL HARTA BERSIH DIBAGIKAN"
-                    android:textColor="@color/gold_primary"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:layout_marginTop="14dp"
+                    android:text="Total Harta Bersih Dibagikan"
+                    android:textColor="@color/text_on_emerald_muted"
+                    android:textSize="12.5sp" />
 
                 <TextView
                     android:id="@+id/tvTotalHartaBersih"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="2dp"
                     android:text="Rp 0"
                     android:textColor="@color/white"
-                    android:textSize="26sp"
+                    android:textSize="28sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/tvDeductionSummary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/text_on_emerald_muted"
                     android:textSize="12sp"
                     android:visibility="gone" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginVertical="12dp"
-                    android:background="@color/gold_border" />
+                    android:layout_marginVertical="14dp"
+                    android:background="#33FFFFFF" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -131,8 +150,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Asal Masalah (AM)"
-                            android:textColor="@color/text_muted"
-                            android:textSize="11sp" />
+                            android:textColor="@color/text_on_emerald_muted"
+                            android:textSize="11.5sp" />
 
                         <TextView
                             android:id="@+id/tvAsalMasalah"
@@ -140,8 +159,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:text="24"
-                            android:textColor="@color/gold_primary"
-                            android:textSize="16sp"
+                            android:textColor="@color/gold_bright"
+                            android:textSize="17sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
@@ -154,9 +173,9 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Penerima Waris"
-                            android:textColor="@color/text_muted"
-                            android:textSize="11sp" />
+                            android:text="Total Penerima"
+                            android:textColor="@color/text_on_emerald_muted"
+                            android:textSize="11.5sp" />
 
                         <TextView
                             android:id="@+id/tvTotalHeirCount"
@@ -165,19 +184,18 @@
                             android:layout_marginTop="2dp"
                             android:text="0 orang"
                             android:textColor="@color/white"
-                            android:textSize="16sp"
+                            android:textSize="17sp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Proportion Bar -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
-                    android:text="Proporsi Pembagian"
-                    android:textColor="@color/text_muted"
-                    android:textSize="11sp" />
+                    android:text="Grafik Proporsi Bagian"
+                    android:textColor="@color/text_on_emerald_muted"
+                    android:textSize="11.5sp" />
 
                 <LinearLayout
                     android:id="@+id/proportionBarContainer"
@@ -187,23 +205,119 @@
                     android:orientation="horizontal" />
             </LinearLayout>
 
+            <!-- Quick Export / Save Row with Icons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/btnShare"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_clean"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:contentDescription="@string/action_share"
+                        app:srcCompat="@drawable/ic_share"
+                        app:tint="@color/emerald_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Bagikan"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnCopy"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginHorizontal="3dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_clean"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:contentDescription="@string/action_copy"
+                        app:srcCompat="@drawable/ic_copy"
+                        app:tint="@color/emerald_primary" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Salin"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btnSaveHistory"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_clean"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:contentDescription="@string/action_save"
+                        app:srcCompat="@drawable/ic_bookmark"
+                        app:tint="@color/gold_primary" />
+
+                    <TextView
+                        android:id="@+id/tvSaveHistoryLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:text="Simpan"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+
             <!-- Special Case Explanation Banner -->
             <LinearLayout
                 android:id="@+id/cardSpecialCaseNote"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:background="@drawable/bg_card_dark"
+                android:background="@drawable/bg_info_banner"
                 android:orientation="vertical"
-                android:padding="16dp"
+                android:padding="14dp"
                 android:visibility="gone">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Catatan Khusus Faraid"
-                    android:textColor="@color/amber_warn"
-                    android:textSize="14sp"
+                    android:text="Penjelasan Kasus Khusus"
+                    android:textColor="@color/status_warn"
+                    android:textSize="13.5sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -213,60 +327,7 @@
                     android:layout_marginTop="4dp"
                     android:lineSpacingMultiplier="1.3"
                     android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- Quick Export / Save Actions -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/btnShare"
-                    android:layout_width="0dp"
-                    android:layout_height="42dp"
-                    android:layout_marginEnd="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_button_outline"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:text="Bagikan"
-                    android:textColor="@color/gold_primary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/btnCopy"
-                    android:layout_width="0dp"
-                    android:layout_height="42dp"
-                    android:layout_marginHorizontal="3dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_button_outline"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:text="Salin Teks"
-                    android:textColor="@color/gold_primary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/btnSaveHistory"
-                    android:layout_width="0dp"
-                    android:layout_height="42dp"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_button_outline"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:text="Simpan"
-                    android:textColor="@color/emerald"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textSize="12.5sp" />
             </LinearLayout>
 
             <!-- Eligible Heirs Breakdown Section -->
@@ -275,7 +336,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
-                android:text="Rincian Bagian Ahli Waris" />
+                android:text="Rincian Bagian Setiap Ahli Waris" />
 
             <LinearLayout
                 android:id="@+id/containerHeirShares"
@@ -289,7 +350,7 @@
                 android:id="@+id/sectionBlockedHeirs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="18dp"
                 android:orientation="vertical"
                 android:visibility="gone">
 
@@ -297,34 +358,36 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Ahli Waris Terhalang (Mahjub)"
-                    android:textColor="@color/coral_danger"
-                    android:textSize="16sp"
+                    android:textColor="@color/status_danger"
+                    android:textSize="15.5sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
                     android:id="@+id/containerBlockedHeirs"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="8dp"
                     android:orientation="vertical" />
             </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="Catatan: Perhitungan mengacu pada Ilmu Faraid (Jumhur Ulama / Mazhab Syafi'i &amp; KHI). Untuk perkara sengketa hukum, konsultasikan dengan ulama faraid atau Pengadilan Agama."
+                android:layout_marginTop="14dp"
+                android:text="Catatan: Perhitungan mengacu pada Ilmu Faraid (Mazhab Syafi'i &amp; KHI). Untuk perkara sengketa hukum, konsultasikan dengan ulama faraid atau Pengadilan Agama."
                 android:textColor="@color/text_muted"
-                android:textSize="11sp" />
+                android:textSize="11.5sp" />
 
         </LinearLayout>
     </ScrollView>
 
+    <!-- Bottom Sticky Action Bar -->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:background="@color/surface_card_elevated"
+        android:background="@color/surface_white"
+        android:elevation="8dp"
         android:orientation="horizontal"
         android:paddingHorizontal="20dp"
         android:paddingVertical="14dp"
@@ -335,30 +398,30 @@
         <TextView
             android:id="@+id/btnBeranda"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="50dp"
             android:layout_marginEnd="8dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_button_outline"
+            android:background="@drawable/bg_button_secondary"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
             android:text="Beranda"
-            android:textColor="@color/gold_primary"
+            android:textColor="@color/emerald_primary"
             android:textSize="15sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/btnHitungBaru"
             android:layout_width="0dp"
-            android:layout_height="48dp"
+            android:layout_height="50dp"
             android:layout_marginStart="8dp"
             android:layout_weight="1.3"
-            android:background="@drawable/bg_button_gold"
+            android:background="@drawable/bg_button_primary"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
             android:text="Hitung Baru"
-            android:textColor="@color/text_on_gold"
+            android:textColor="@color/white"
             android:textSize="15sp"
             android:textStyle="bold" />
     </LinearLayout>

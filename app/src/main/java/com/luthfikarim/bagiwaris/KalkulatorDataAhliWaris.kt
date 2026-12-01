@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.luthfikarim.bagiwaris.data.WarisSessionManager
@@ -37,12 +38,27 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         setupSubStep1()
         setupSubStep2()
         setupSubStep3()
+        setupTabsAndNavigation()
 
-        // If unmarried, jump straight to sub-step 2 (Parents) on initial open,
-        // while keeping sub-step 1 reachable or informative.
         currentSubStep = if (draft.maritalStatus == MaritalStatus.BELUM_MENIKAH) 2 else 1
         renderSubStep()
+    }
 
+    private fun setupTabsAndNavigation() {
+        binding.tabStep1.setOnClickListener {
+            currentSubStep = 1
+            renderSubStep()
+        }
+        binding.tabStep2.setOnClickListener {
+            currentSubStep = 2
+            renderSubStep()
+        }
+        binding.tabStep3.setOnClickListener {
+            currentSubStep = 3
+            renderSubStep()
+        }
+
+        binding.btnBackTop.setOnClickListener { handleBack() }
         binding.btnKembali.setOnClickListener { handleBack() }
         binding.btnLanjut.setOnClickListener { handleNext() }
 
@@ -59,31 +75,28 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         binding.cardSpouse.visibility = if (isUnmarried) View.GONE else View.VISIBLE
         binding.cardChildren.visibility = if (isUnmarried) View.GONE else View.VISIBLE
 
-        val spouseLabel = if (draft.gender == Gender.LAKI_LAKI) "Kondisi Istri" else "Kondisi Suami"
-        binding.tvSpouseTitle.text = spouseLabel
-
-        when (draft.spouseCondition) {
-            SpouseCondition.MASIH_HIDUP -> binding.rbMasihHidup.isChecked = true
-            SpouseCondition.CERAI_HIDUP -> binding.rbCeraiHidup.isChecked = true
-            SpouseCondition.CERAI_MATI -> binding.rbCeraiMati.isChecked = true
-            SpouseCondition.TIDAK_ADA -> binding.rbCeraiMati.isChecked = true
+        binding.tvSpouseTitle.text = if (draft.gender == Gender.LAKI_LAKI) {
+            "Kondisi Istri Saat Pewaris Wafat"
+        } else {
+            "Kondisi Suami Saat Pewaris Wafat"
         }
 
-        binding.rgSpouseCondition.setOnCheckedChangeListener { _, checkedId ->
-            val condition = when (checkedId) {
-                R.id.rbMasihHidup -> SpouseCondition.MASIH_HIDUP
-                R.id.rbCeraiHidup -> SpouseCondition.CERAI_HIDUP
-                else -> SpouseCondition.CERAI_MATI
-            }
+        binding.optSpouseHidup.setOnClickListener {
             draft = draft.copy(
-                spouseCondition = condition,
-                jumlahIstri = if (condition == SpouseCondition.MASIH_HIDUP && draft.gender == Gender.LAKI_LAKI) {
-                    draft.jumlahIstri.coerceIn(1, 4)
-                } else {
-                    0
-                }
+                spouseCondition = SpouseCondition.MASIH_HIDUP,
+                jumlahIstri = if (draft.gender == Gender.LAKI_LAKI) draft.jumlahIstri.coerceIn(1, 4) else 0
             )
-            updateWifeCountVisibility()
+            renderSpouseSelection()
+            saveDraft()
+        }
+        binding.optSpouseCeraiHidup.setOnClickListener {
+            draft = draft.copy(spouseCondition = SpouseCondition.CERAI_HIDUP, jumlahIstri = 0)
+            renderSpouseSelection()
+            saveDraft()
+        }
+        binding.optSpouseCeraiMati.setOnClickListener {
+            draft = draft.copy(spouseCondition = SpouseCondition.CERAI_MATI, jumlahIstri = 0)
+            renderSpouseSelection()
             saveDraft()
         }
 
@@ -98,7 +111,7 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             draft = draft.copy(jumlahIstri = value)
             saveDraft()
         }
-        updateWifeCountVisibility()
+        renderSpouseSelection()
 
         bindCounter(
             row = binding.rowAnakLk,
@@ -116,6 +129,22 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         ) { value ->
             draft = draft.copy(anakPerempuan = value)
             saveDraft()
+        }
+
+        val hasGrandchildren = draft.cucuLakiLaki > 0 || draft.cucuPerempuan > 0
+        binding.swAdaCucu.isChecked = hasGrandchildren
+        binding.containerGrandchildren.visibility = if (hasGrandchildren) View.VISIBLE else View.GONE
+
+        binding.swAdaCucu.setOnCheckedChangeListener { _, isChecked ->
+            binding.containerGrandchildren.visibility = if (isChecked) View.VISIBLE else View.GONE
+            if (!isChecked) {
+                draft = draft.copy(cucuLakiLaki = 0, cucuPerempuan = 0)
+                binding.rowCucuLk.tvCounterValue.text = "0"
+                binding.rowCucuPr.tvCounterValue.text = "0"
+                updateCounterColor(binding.rowCucuLk, 0)
+                updateCounterColor(binding.rowCucuPr, 0)
+                saveDraft()
+            }
         }
 
         bindCounter(
@@ -139,50 +168,85 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         }
     }
 
-    private fun updateWifeCountVisibility() {
-        val show = draft.gender == Gender.LAKI_LAKI &&
+    private fun renderSpouseSelection() {
+        binding.optSpouseHidup.isSelected = draft.spouseCondition == SpouseCondition.MASIH_HIDUP
+        binding.optSpouseCeraiHidup.isSelected = draft.spouseCondition == SpouseCondition.CERAI_HIDUP
+        binding.optSpouseCeraiMati.isSelected =
+            draft.spouseCondition == SpouseCondition.CERAI_MATI ||
+            draft.spouseCondition == SpouseCondition.TIDAK_ADA
+
+        val showWifeCount = draft.gender == Gender.LAKI_LAKI &&
             draft.maritalStatus == MaritalStatus.SUDAH_MENIKAH &&
             draft.spouseCondition == SpouseCondition.MASIH_HIDUP
-        binding.containerWifeCount.visibility = if (show) View.VISIBLE else View.GONE
-        if (show) {
-            binding.rowJumlahIstri.tvCounterValue.text = draft.jumlahIstri.coerceIn(1, 4).toString()
+        binding.containerWifeCount.visibility = if (showWifeCount) View.VISIBLE else View.GONE
+        if (showWifeCount) {
+            val count = draft.jumlahIstri.coerceIn(1, 4)
+            binding.rowJumlahIstri.tvCounterValue.text = count.toString()
+            updateCounterColor(binding.rowJumlahIstri, count)
         }
     }
 
     private fun setupSubStep2() {
-        when {
-            draft.ayahHidup && draft.ibuHidup -> binding.rbAyahHidupIbuHidup.isChecked = true
-            draft.ayahHidup && !draft.ibuHidup -> binding.rbAyahHidupIbuWafat.isChecked = true
-            !draft.ayahHidup && draft.ibuHidup -> binding.rbAyahWafatIbuHidup.isChecked = true
-            else -> binding.rbAyahWafatIbuWafat.isChecked = true
-        }
+        binding.swAyahHidup.isChecked = draft.ayahHidup
+        binding.swIbuHidup.isChecked = draft.ibuHidup
+        binding.swKakekHidup.isChecked = draft.kakekHidup
+        binding.swNenekIbuHidup.isChecked = draft.nenekIbuHidup
+        binding.swNenekAyahHidup.isChecked = draft.nenekAyahHidup
 
-        binding.rgParentsCondition.setOnCheckedChangeListener { _, checkedId ->
-            draft = when (checkedId) {
-                R.id.rbAyahHidupIbuHidup -> draft.copy(ayahHidup = true, ibuHidup = true)
-                R.id.rbAyahHidupIbuWafat -> draft.copy(ayahHidup = true, ibuHidup = false)
-                R.id.rbAyahWafatIbuHidup -> draft.copy(ayahHidup = false, ibuHidup = true)
-                else -> draft.copy(ayahHidup = false, ibuHidup = false)
+        binding.swAyahHidup.setOnCheckedChangeListener { _, isChecked ->
+            draft = draft.copy(
+                ayahHidup = isChecked,
+                kakekHidup = if (isChecked) false else draft.kakekHidup,
+                nenekAyahHidup = if (isChecked) false else draft.nenekAyahHidup
+            )
+            if (isChecked) {
+                binding.swKakekHidup.isChecked = false
+                binding.swNenekAyahHidup.isChecked = false
             }
+            updateGrandparentsVisibility()
             saveDraft()
         }
 
-        binding.cbKakekHidup.isChecked = draft.kakekHidup
-        binding.cbNenekIbuHidup.isChecked = draft.nenekIbuHidup
-        binding.cbNenekAyahHidup.isChecked = draft.nenekAyahHidup
+        binding.swIbuHidup.setOnCheckedChangeListener { _, isChecked ->
+            draft = draft.copy(
+                ibuHidup = isChecked,
+                nenekIbuHidup = if (isChecked) false else draft.nenekIbuHidup,
+                nenekAyahHidup = if (isChecked) false else draft.nenekAyahHidup
+            )
+            if (isChecked) {
+                binding.swNenekIbuHidup.isChecked = false
+                binding.swNenekAyahHidup.isChecked = false
+            }
+            updateGrandparentsVisibility()
+            saveDraft()
+        }
 
-        binding.cbKakekHidup.setOnCheckedChangeListener { _, isChecked ->
+        binding.swKakekHidup.setOnCheckedChangeListener { _, isChecked ->
             draft = draft.copy(kakekHidup = isChecked)
             saveDraft()
         }
-        binding.cbNenekIbuHidup.setOnCheckedChangeListener { _, isChecked ->
+        binding.swNenekIbuHidup.setOnCheckedChangeListener { _, isChecked ->
             draft = draft.copy(nenekIbuHidup = isChecked)
             saveDraft()
         }
-        binding.cbNenekAyahHidup.setOnCheckedChangeListener { _, isChecked ->
+        binding.swNenekAyahHidup.setOnCheckedChangeListener { _, isChecked ->
             draft = draft.copy(nenekAyahHidup = isChecked)
             saveDraft()
         }
+
+        updateGrandparentsVisibility()
+    }
+
+    private fun updateGrandparentsVisibility() {
+        val showKakek = !draft.ayahHidup
+        val showNenekIbu = !draft.ibuHidup
+        val showNenekAyah = !draft.ibuHidup && !draft.ayahHidup
+
+        binding.swKakekHidup.visibility = if (showKakek) View.VISIBLE else View.GONE
+        binding.swNenekIbuHidup.visibility = if (showNenekIbu) View.VISIBLE else View.GONE
+        binding.swNenekAyahHidup.visibility = if (showNenekAyah) View.VISIBLE else View.GONE
+        binding.cardGrandparents.visibility =
+            if (showKakek || showNenekIbu || showNenekAyah) View.VISIBLE else View.GONE
     }
 
     private fun setupSubStep3() {
@@ -259,11 +323,13 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             row.tvCounterSubtitle.text = subtitle
         }
         row.tvCounterValue.text = count.toString()
+        updateCounterColor(row, count)
 
         row.btnDecrement.setOnClickListener {
             if (count > min) {
                 count--
                 row.tvCounterValue.text = count.toString()
+                updateCounterColor(row, count)
                 onChanged(count)
             }
         }
@@ -272,9 +338,15 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             if (count < max) {
                 count++
                 row.tvCounterValue.text = count.toString()
+                updateCounterColor(row, count)
                 onChanged(count)
             }
         }
+    }
+
+    private fun updateCounterColor(row: ViewCounterRowBinding, count: Int) {
+        val colorRes = if (count > 0) R.color.emerald_primary else R.color.text_muted
+        row.tvCounterValue.setTextColor(ContextCompat.getColor(this, colorRes))
     }
 
     private fun renderSubStep() {
@@ -282,31 +354,42 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
         binding.sectionParents.visibility = if (currentSubStep == 2) View.VISIBLE else View.GONE
         binding.sectionSiblings.visibility = if (currentSubStep == 3) View.VISIBLE else View.GONE
 
+        styleTab(binding.tabStep1, active = currentSubStep == 1)
+        styleTab(binding.tabStep2, active = currentSubStep == 2)
+        styleTab(binding.tabStep3, active = currentSubStep == 3)
+
         when (currentSubStep) {
             1 -> {
-                binding.tvStepBadge.text = "LANGKAH 2 DARI 4 • BAGIAN 1/3"
-                binding.tvStepTitle.text = "Pasangan & Keturunan"
-                binding.tvStepSubtitle.text = "Pilih kondisi pasangan serta jumlah anak dan cucu yang masih hidup."
-                binding.progressStep.progress = 38
-                binding.btnLanjut.text = "Lanjut  →"
+                binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Pasangan & Keturunan"
+                binding.btnLanjut.text = "Lanjut: Orang Tua  →"
             }
             2 -> {
-                binding.tvStepBadge.text = "LANGKAH 2 DARI 4 • BAGIAN 2/3"
-                binding.tvStepTitle.text = "Orang Tua & Leluhur"
-                binding.tvStepSubtitle.text = "Pilih kondisi Ayah, Ibu, serta Kakek/Nenek pewaris saat wafat."
-                binding.progressStep.progress = 50
-                binding.btnLanjut.text = "Lanjut  →"
+                binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Orang Tua & Leluhur"
+                binding.btnLanjut.text = "Lanjut: Saudara  →"
             }
             3 -> {
-                binding.tvStepBadge.text = "LANGKAH 2 DARI 4 • BAGIAN 3/3"
-                binding.tvStepTitle.text = "Saudara Pewaris"
-                binding.tvStepSubtitle.text = "Isi jumlah saudara kandung, seayah, dan seibu yang masih hidup."
-                binding.progressStep.progress = 62
-                binding.btnLanjut.text = "Data Harta  →"
+                binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Saudara Pewaris"
+                binding.btnLanjut.text = "Lanjut ke Data Harta  →"
+                val blockedByParentsOrSons = draft.ayahHidup || draft.anakLakiLaki > 0
+                binding.tvSiblingSmartHint.text = if (blockedByParentsOrSons) {
+                    "Catatan: Saudara akan terhalang (Mahjub) karena ada Ayah/Anak Laki-laki, namun jika jumlah saudara ≥ 2 orang, bagian Ibu tetap berkurang dari 1/3 menjadi 1/6."
+                } else {
+                    "Isi jumlah saudara yang masih hidup saat pewaris wafat (biarkan 0 jika tidak ada)."
+                }
             }
         }
 
         binding.scrollView.scrollTo(0, 0)
+    }
+
+    private fun styleTab(tab: android.widget.TextView, active: Boolean) {
+        if (active) {
+            tab.alpha = 1.0f
+            tab.setTextColor(ContextCompat.getColor(this, R.color.emerald_primary))
+        } else {
+            tab.alpha = 0.65f
+            tab.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
+        }
     }
 
     private fun handleBack() {

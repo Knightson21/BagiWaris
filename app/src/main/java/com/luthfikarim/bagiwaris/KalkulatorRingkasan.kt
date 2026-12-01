@@ -27,16 +27,22 @@ class KalkulatorRingkasan : AppCompatActivity() {
             insets
         }
 
-        renderSummary()
+        binding.btnBackTop.setOnClickListener { finish() }
 
-        binding.btnKembali.setOnClickListener {
-            finish()
-        }
-
-        binding.btnUlangiSemua.setOnClickListener {
+        binding.btnEditPewaris.setOnClickListener {
             val intent = Intent(this, KalkulatorDataPewaris::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
             startActivity(intent)
+        }
+
+        binding.btnEditAhliWaris.setOnClickListener {
+            val intent = Intent(this, KalkulatorDataAhliWaris::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            startActivity(intent)
+        }
+
+        binding.btnEditHarta.setOnClickListener {
+            finish()
         }
 
         binding.btnHitungHasil.setOnClickListener {
@@ -44,26 +50,28 @@ class KalkulatorRingkasan : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        renderSummary()
+    }
+
     private fun renderSummary() {
         val draft = WarisSessionManager.getDraft(this)
         val previewResult = FaraidCalculator.calculate(draft)
         val asset = draft.assetType
 
-        // 1. Pewaris Summary
-        val pewarisLines = buildString {
-            appendLine("Nama Pewaris      : ${draft.namaPewaris.ifBlank { "-" }}")
-            appendLine("Jenis Kelamin     : ${draft.gender.label}")
-            append("Status Pernikahan : ${draft.maritalStatus.label}")
+        binding.tvSummaryPewaris.text = buildString {
+            appendLine("Nama : ${draft.namaPewaris.ifBlank { "Pewaris" }}")
+            appendLine("Jenis Kelamin : ${draft.gender.label}")
+            append("Status : ${draft.maritalStatus.label}")
         }
-        binding.tvSummaryPewaris.text = pewarisLines
 
-        // 2. Living Heirs Summary
         val heirs = mutableListOf<String>()
         if (draft.maritalStatus == MaritalStatus.SUDAH_MENIKAH) {
             if (draft.hasLivingHusband) {
-                heirs += "• Suami : Masih Hidup (1 orang)"
+                heirs += "• Suami (1 orang)"
             } else if (draft.effectiveWifeCount > 0) {
-                heirs += "• Istri : Masih Hidup (${draft.effectiveWifeCount} orang)"
+                heirs += "• Istri (${draft.effectiveWifeCount} orang)"
             } else {
                 val spouseTitle = if (draft.gender == Gender.LAKI_LAKI) "Istri" else "Suami"
                 heirs += "• $spouseTitle : ${draft.spouseCondition.label}"
@@ -91,22 +99,20 @@ class KalkulatorRingkasan : AppCompatActivity() {
             heirs.joinToString("\n")
         }
 
-        // 3. Estate Summary
-        val hartaLines = buildString {
-            appendLine("Jenis Harta   : ${asset.label}")
-            appendLine("Harta Kotor   : ${FormatUtils.formatAmount(previewResult.hartaKotor, asset)}")
+        binding.tvSummaryHarta.text = buildString {
+            appendLine("Jenis Harta : ${asset.label}")
+            appendLine("Harta Kotor : ${FormatUtils.formatAmount(previewResult.hartaKotor, asset)}")
             if (previewResult.biayaJenazah > 0) {
-                appendLine("Biaya Jenazah : -${FormatUtils.formatAmount(previewResult.biayaJenazah, asset)}")
+                appendLine("Biaya Jenazah : −${FormatUtils.formatAmount(previewResult.biayaJenazah, asset)}")
             }
             if (previewResult.hutang > 0) {
-                appendLine("Hutang        : -${FormatUtils.formatAmount(previewResult.hutang, asset)}")
+                appendLine("Hutang : −${FormatUtils.formatAmount(previewResult.hutang, asset)}")
             }
             if (previewResult.wasiatDiakui > 0) {
                 val capNote = if (previewResult.wasiatMelebihiSepertiga) " (maks 1/3)" else ""
-                appendLine("Wasiat        : -${FormatUtils.formatAmount(previewResult.wasiatDiakui, asset)}$capNote")
+                appendLine("Wasiat : −${FormatUtils.formatAmount(previewResult.wasiatDiakui, asset)}$capNote")
             }
-            append("Harta Bersih  : ${FormatUtils.formatAmount(previewResult.hartaBersih, asset)}")
+            append("Harta Bersih : ${FormatUtils.formatAmount(previewResult.hartaBersih, asset)}")
         }
-        binding.tvSummaryHarta.text = hartaLines
     }
 }

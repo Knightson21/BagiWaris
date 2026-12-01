@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/bg_card_dark"
+    android:background="@drawable/bg_card_clean"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -15,10 +15,10 @@
 
         <View
             android:id="@+id/viewColorDot"
-            android:layout_width="10dp"
-            android:layout_height="10dp"
+            android:layout_width="11dp"
+            android:layout_height="11dp"
             android:layout_marginEnd="10dp"
-            android:background="@color/gold_primary" />
+            android:background="@color/emerald_primary" />
 
         <TextView
             android:id="@+id/tvHeirName"
@@ -26,7 +26,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="Anak Laki-laki (2 orang)"
-            android:textColor="@color/white"
+            android:textColor="@color/text_primary"
             android:textSize="16sp"
             android:textStyle="bold" />
 
@@ -34,11 +34,11 @@
             android:id="@+id/tvFractionBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge_gold"
+            android:background="@drawable/bg_badge_emerald"
             android:paddingHorizontal="10dp"
-            android:paddingVertical="3dp"
+            android:paddingVertical="4dp"
             android:text="1/8 • 12,5%"
-            android:textColor="@color/gold_primary"
+            android:textColor="@color/emerald_primary"
             android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -49,7 +49,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:text="Dzawil Furudh"
-        android:textColor="@color/emerald"
+        android:textColor="@color/gold_primary"
         android:textSize="12sp"
         android:textStyle="bold" />
 
@@ -59,33 +59,37 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:text="Rp 50.000.000"
-        android:textColor="@color/gold_primary"
-        android:textSize="20sp"
+        android:textColor="@color/emerald_dark"
+        android:textSize="22sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvPerPersonAmount"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="2dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_badge_emerald"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="6dp"
         android:text="Masing-masing: Rp 25.000.000 (bagian 1/4)"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/emerald_dark"
         android:textSize="13sp"
+        android:textStyle="bold"
         android:visibility="gone" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginVertical="10dp"
-        android:background="@color/gold_border" />
+        android:background="@color/divider_light" />
 
     <TextView
         android:id="@+id/tvReason"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:lineSpacingMultiplier="1.25"
+        android:lineSpacingMultiplier="1.3"
         android:text="Mendapat 1/8 karena pewaris meninggalkan anak."
         android:textColor="@color/text_secondary"
-        android:textSize="12sp" />
+        android:textSize="12.5sp" />
 
 </LinearLayout>

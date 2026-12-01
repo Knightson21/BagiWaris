@@ -75,21 +75,21 @@ class PanduanFaraidActivity : AppCompatActivity() {
         sections.forEach { section ->
             val card = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
-                setBackgroundResource(R.drawable.bg_card_dark)
+                setBackgroundResource(R.drawable.bg_card_clean)
                 val pad = dpToPx(18)
                 setPadding(pad, pad, pad, pad)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 ).apply {
-                    topMargin = dpToPx(14)
+                    bottomMargin = dpToPx(12)
                 }
             }
 
             val tvTitle = TextView(this).apply {
                 text = section.title
-                setTextColor(ContextCompat.getColor(context, R.color.gold_primary))
-                textSize = 16f
+                setTextColor(ContextCompat.getColor(context, R.color.emerald_primary))
+                textSize = 15.5f
                 setTypeface(typeface, android.graphics.Typeface.BOLD)
             }
 
@@ -97,7 +97,7 @@ class PanduanFaraidActivity : AppCompatActivity() {
                 text = section.body
                 setTextColor(ContextCompat.getColor(context, R.color.text_secondary))
                 textSize = 13.5f
-                setLineSpacing(0f, 1.3f)
+                setLineSpacing(0f, 1.35f)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -111,7 +111,7 @@ class PanduanFaraidActivity : AppCompatActivity() {
             binding.containerPanduan.addView(card)
         }
 
-        binding.btnKembali.setOnClickListener { finish() }
+        binding.btnBackTop.setOnClickListener { finish() }
     }
 
     private fun dpToPx(dp: Int): Int = (dp * resources.displayMetrics.density).toInt()

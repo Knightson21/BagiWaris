@@ -33,15 +33,48 @@ class KalkulatorDataHarta : AppCompatActivity() {
         }
 
         restoreState()
+        setupListeners()
+    }
 
-        binding.rgJenisHarta.setOnCheckedChangeListener { _, checkedId ->
-            selectedAssetType = when (checkedId) {
-                R.id.rbEmas -> AssetType.EMAS
-                R.id.rbTanah -> AssetType.TANAH
-                else -> AssetType.UANG
+    private fun restoreState() {
+        val draft = WarisSessionManager.getDraft(this)
+        selectedAssetType = draft.assetType
+
+        if (draft.hartaKotor > 0) {
+            binding.etHartaKotor.setText(formatEditableNumber(draft.hartaKotor))
+        }
+
+        val hasDeductions = draft.biayaJenazah > 0 || draft.hutang > 0 || draft.wasiat > 0
+        binding.swAdaPotongan.isChecked = hasDeductions
+        binding.containerDeductions.visibility = if (hasDeductions) View.VISIBLE else View.GONE
+
+        if (draft.biayaJenazah > 0) binding.etBiayaJenazah.setText(formatEditableNumber(draft.biayaJenazah))
+        if (draft.hutang > 0) binding.etHutang.setText(formatEditableNumber(draft.hutang))
+        if (draft.wasiat > 0) binding.etWasiat.setText(formatEditableNumber(draft.wasiat))
+
+        renderAssetSelection()
+        updateLivePreview()
+    }
+
+    private fun setupListeners() {
+        binding.optUang.setOnClickListener { selectAsset(AssetType.UANG) }
+        binding.optEmas.setOnClickListener { selectAsset(AssetType.EMAS) }
+        binding.optTanah.setOnClickListener { selectAsset(AssetType.TANAH) }
+
+        binding.chip10Jt.setOnClickListener { addQuickNominal(10_000_000.0) }
+        binding.chip50Jt.setOnClickListener { addQuickNominal(50_000_000.0) }
+        binding.chip100Jt.setOnClickListener { addQuickNominal(100_000_000.0) }
+        binding.chip500Jt.setOnClickListener { addQuickNominal(500_000_000.0) }
+        binding.chip1M.setOnClickListener { addQuickNominal(1_000_000_000.0) }
+
+        binding.swAdaPotongan.setOnCheckedChangeListener { _, isChecked ->
+            binding.containerDeductions.visibility = if (isChecked) View.VISIBLE else View.GONE
+            if (!isChecked) {
+                binding.etBiayaJenazah.setText("")
+                binding.etHutang.setText("")
+                binding.etWasiat.setText("")
+                updateLivePreview()
             }
-            updateUnitLabels()
-            updateLivePreview()
         }
 
         val watcher = object : TextWatcher {
@@ -56,48 +89,30 @@ class KalkulatorDataHarta : AppCompatActivity() {
         binding.etHutang.addTextChangedListener(watcher)
         binding.etWasiat.addTextChangedListener(watcher)
 
-        binding.btnKembali.setOnClickListener {
+        val goBack = {
             persistValues()
             finish()
         }
+        binding.btnBackTop.setOnClickListener { goBack() }
+        binding.btnKembali.setOnClickListener { goBack() }
 
-        binding.btnLanjut.setOnClickListener {
-            onNextClicked()
-        }
+        binding.btnLanjut.setOnClickListener { onNextClicked() }
     }
 
-    private fun restoreState() {
-        val draft = WarisSessionManager.getDraft(this)
-        selectedAssetType = draft.assetType
-        when (selectedAssetType) {
-            AssetType.UANG -> binding.rbUang.isChecked = true
-            AssetType.EMAS -> binding.rbEmas.isChecked = true
-            AssetType.TANAH -> binding.rbTanah.isChecked = true
-        }
-
-        if (draft.hartaKotor > 0) {
-            binding.etHartaKotor.setText(formatEditableNumber(draft.hartaKotor))
-        }
-        if (draft.biayaJenazah > 0) {
-            binding.etBiayaJenazah.setText(formatEditableNumber(draft.biayaJenazah))
-        }
-        if (draft.hutang > 0) {
-            binding.etHutang.setText(formatEditableNumber(draft.hutang))
-        }
-        if (draft.wasiat > 0) {
-            binding.etWasiat.setText(formatEditableNumber(draft.wasiat))
-        }
-
-        updateUnitLabels()
+    private fun selectAsset(type: AssetType) {
+        selectedAssetType = type
+        renderAssetSelection()
         updateLivePreview()
     }
 
-    private fun formatEditableNumber(value: Double): String {
-        val longVal = value.toLong()
-        return if (value == longVal.toDouble()) longVal.toString() else value.toString()
-    }
+    private fun renderAssetSelection() {
+        binding.optUang.isSelected = selectedAssetType == AssetType.UANG
+        binding.optEmas.isSelected = selectedAssetType == AssetType.EMAS
+        binding.optTanah.isSelected = selectedAssetType == AssetType.TANAH
 
-    private fun updateUnitLabels() {
+        binding.scrollQuickNominal.visibility =
+            if (selectedAssetType == AssetType.UANG) View.VISIBLE else View.GONE
+
         binding.tvLabelHartaKotor.text = when (selectedAssetType) {
             AssetType.UANG -> "Total Harta Peninggalan (Rp)"
             AssetType.EMAS -> "Total Berat Emas Peninggalan (gram)"
@@ -110,11 +125,32 @@ class KalkulatorDataHarta : AppCompatActivity() {
         }
     }
 
+    private fun addQuickNominal(delta: Double) {
+        val current = FormatUtils.parseNumberInput(binding.etHartaKotor.text?.toString())
+        val updated = current + delta
+        val formatted = formatEditableNumber(updated)
+        binding.etHartaKotor.setText(formatted)
+        binding.etHartaKotor.setSelection(formatted.length)
+        binding.etHartaKotor.error = null
+        updateLivePreview()
+    }
+
+    private fun formatEditableNumber(value: Double): String {
+        val longVal = value.toLong()
+        return if (value == longVal.toDouble()) longVal.toString() else value.toString()
+    }
+
     private fun updateLivePreview() {
         val kotor = FormatUtils.parseNumberInput(binding.etHartaKotor.text?.toString())
-        val jenazah = FormatUtils.parseNumberInput(binding.etBiayaJenazah.text?.toString())
-        val hutang = FormatUtils.parseNumberInput(binding.etHutang.text?.toString())
-        val wasiat = FormatUtils.parseNumberInput(binding.etWasiat.text?.toString())
+        val jenazah = if (binding.swAdaPotongan.isChecked) {
+            FormatUtils.parseNumberInput(binding.etBiayaJenazah.text?.toString())
+        } else 0.0
+        val hutang = if (binding.swAdaPotongan.isChecked) {
+            FormatUtils.parseNumberInput(binding.etHutang.text?.toString())
+        } else 0.0
+        val wasiat = if (binding.swAdaPotongan.isChecked) {
+            FormatUtils.parseNumberInput(binding.etWasiat.text?.toString())
+        } else 0.0
 
         val afterCosts = max(0.0, kotor - jenazah - hutang)
         val maxWasiat = afterCosts / 3.0
@@ -130,9 +166,10 @@ class KalkulatorDataHarta : AppCompatActivity() {
 
     private fun persistValues() {
         val kotor = FormatUtils.parseNumberInput(binding.etHartaKotor.text?.toString())
-        val jenazah = FormatUtils.parseNumberInput(binding.etBiayaJenazah.text?.toString())
-        val hutang = FormatUtils.parseNumberInput(binding.etHutang.text?.toString())
-        val wasiat = FormatUtils.parseNumberInput(binding.etWasiat.text?.toString())
+        val useDeductions = binding.swAdaPotongan.isChecked
+        val jenazah = if (useDeductions) FormatUtils.parseNumberInput(binding.etBiayaJenazah.text?.toString()) else 0.0
+        val hutang = if (useDeductions) FormatUtils.parseNumberInput(binding.etHutang.text?.toString()) else 0.0
+        val wasiat = if (useDeductions) FormatUtils.parseNumberInput(binding.etWasiat.text?.toString()) else 0.0
 
         WarisSessionManager.updateDraft(this) { current ->
             current.copy(
@@ -148,13 +185,18 @@ class KalkulatorDataHarta : AppCompatActivity() {
     private fun onNextClicked() {
         val kotor = FormatUtils.parseNumberInput(binding.etHartaKotor.text?.toString())
         if (kotor <= 0.0) {
-            binding.etHartaKotor.error = "Masukkan jumlah harta yang valid (> 0)"
+            binding.etHartaKotor.error = "Masukkan jumlah harta terlebih dahulu"
             binding.etHartaKotor.requestFocus()
             return
         }
 
-        val jenazah = FormatUtils.parseNumberInput(binding.etBiayaJenazah.text?.toString())
-        val hutang = FormatUtils.parseNumberInput(binding.etHutang.text?.toString())
+        val jenazah = if (binding.swAdaPotongan.isChecked) {
+            FormatUtils.parseNumberInput(binding.etBiayaJenazah.text?.toString())
+        } else 0.0
+        val hutang = if (binding.swAdaPotongan.isChecked) {
+            FormatUtils.parseNumberInput(binding.etHutang.text?.toString())
+        } else 0.0
+
         if (jenazah + hutang >= kotor) {
             Toast.makeText(
                 this,
