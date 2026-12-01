@@ -186,22 +186,20 @@ class TirkahWorkspaceActivity : AppCompatActivity() {
             }
 
             if (idx == selectedTabIndex) {
-                pill.setBackgroundResource(R.drawable.bg_logo_badge)
-                pill.setTextColor(ContextCompat.getColor(this, R.color.emerald_primary))
+                pill.setBackgroundResource(R.drawable.bg_button_primary)
+                pill.setTextColor(ContextCompat.getColor(this, R.color.text_on_gold))
             } else {
-                pill.background = GradientDrawable().apply {
-                    setColor(0x28FFFFFF)
-                    cornerRadius = dp(20).toFloat()
-                }
-                pill.setTextColor(ContextCompat.getColor(this, R.color.white))
+                pill.setBackgroundResource(R.drawable.bg_option_card)
+                pill.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
             }
+            com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(pill, 0.94f)
             binding.tabContainer.addView(pill)
         }
     }
 
     private fun renderCurrentTab() {
         binding.tvCaseTitle.text = tirkahCase.title
-        binding.tvCaseStatus.text = "${tirkahCase.lifecycleStatus.label} • Valuasi ${tirkahCase.referenceValuationDate}"
+        binding.tvCaseStatus.text = "${tirkahCase.lifecycleStatus.label}  •  Valuasi ${tirkahCase.referenceValuationDate}"
 
         binding.contentContainer.removeAllViews()
         when (selectedTabIndex) {
@@ -213,6 +211,8 @@ class TirkahWorkspaceActivity : AppCompatActivity() {
             5 -> renderTab6Approvals()
             6 -> renderTab7AuditAndReports()
         }
+        val children = (0 until binding.contentContainer.childCount).map { binding.contentContainer.getChildAt(it) }
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.animateEntrance(children, baseDelayMs = 15L, stepDelayMs = 35L)
     }
 
     // ==================== TAB 1: INVENTARIS HARTA ====================
@@ -1361,7 +1361,7 @@ class TirkahWorkspaceActivity : AppCompatActivity() {
 
     private fun createAmountText(text: String): TextView = TextView(this).apply {
         this.text = text
-        setTextColor(ContextCompat.getColor(context, R.color.emerald_dark))
+        setTextColor(ContextCompat.getColor(context, R.color.gold_primary))
         textSize = 20f
         setTypeface(typeface, Typeface.BOLD)
         layoutParams = LinearLayout.LayoutParams(
@@ -1388,7 +1388,7 @@ class TirkahWorkspaceActivity : AppCompatActivity() {
 
     private fun createBadge(text: String, colorRes: Int): TextView = TextView(this).apply {
         this.text = text
-        setBackgroundResource(R.drawable.bg_badge_emerald)
+        setBackgroundResource(R.drawable.bg_badge_gold)
         setTextColor(ContextCompat.getColor(context, colorRes))
         textSize = 11.5f
         setTypeface(typeface, Typeface.BOLD)
@@ -1404,25 +1404,27 @@ class TirkahWorkspaceActivity : AppCompatActivity() {
     private fun createPrimaryButton(text: String, onClick: () -> Unit): TextView = TextView(this).apply {
         this.text = text
         setBackgroundResource(R.drawable.bg_button_primary)
-        setTextColor(ContextCompat.getColor(context, R.color.white))
+        setTextColor(ContextCompat.getColor(context, R.color.text_on_gold))
         textSize = 13.5f
         setTypeface(typeface, Typeface.BOLD)
         gravity = Gravity.CENTER
         isClickable = true
         isFocusable = true
         setOnClickListener { onClick() }
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(this)
     }
 
     private fun createSecondaryButton(text: String, onClick: () -> Unit): TextView = TextView(this).apply {
         this.text = text
         setBackgroundResource(R.drawable.bg_button_secondary)
-        setTextColor(ContextCompat.getColor(context, R.color.emerald_primary))
+        setTextColor(ContextCompat.getColor(context, R.color.gold_primary))
         textSize = 13f
         setTypeface(typeface, Typeface.BOLD)
         gravity = Gravity.CENTER
         isClickable = true
         isFocusable = true
         setOnClickListener { onClick() }
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(this)
     }
 
     private fun createDialogFormLayout(): LinearLayout = LinearLayout(this).apply {

@@ -464,12 +464,15 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             row.tvCounterSubtitle.text = subtitle
         }
         setCounterDisplay(row, count)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(row.btnDecrement, 0.88f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(row.btnIncrement, 0.88f)
 
         row.btnDecrement.setOnClickListener {
             val current = row.tvCounterValue.text.toString().toIntOrNull() ?: count
             if (current > min) {
                 count = current - 1
                 setCounterDisplay(row, count)
+                com.luthfikarim.bagiwaris.ui.common.UiMotion.popView(row.tvCounterValue)
                 onChanged(count)
             }
         }
@@ -479,6 +482,7 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
             if (current < max) {
                 count = current + 1
                 setCounterDisplay(row, count)
+                com.luthfikarim.bagiwaris.ui.common.UiMotion.popView(row.tvCounterValue)
                 onChanged(count)
             }
         }
@@ -486,11 +490,12 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
 
     private fun setCounterDisplay(row: ViewCounterRowBinding, count: Int) {
         row.tvCounterValue.text = count.toString()
-        val colorRes = if (count > 0) R.color.emerald_primary else R.color.text_muted
+        val colorRes = if (count > 0) R.color.gold_primary else R.color.text_muted
         row.tvCounterValue.setTextColor(ContextCompat.getColor(this, colorRes))
     }
 
     private fun renderSubStep() {
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.beginSmoothTransition(binding.animatedContentRoot, 200L)
         binding.sectionSpouseChildren.visibility = if (currentSubStep == 1) View.VISIBLE else View.GONE
         binding.sectionParents.visibility = if (currentSubStep == 2) View.VISIBLE else View.GONE
         binding.sectionSiblings.visibility = if (currentSubStep == 3) View.VISIBLE else View.GONE
@@ -501,18 +506,18 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
 
         when (currentSubStep) {
             1 -> {
-                binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Pasangan & Keturunan"
+                binding.tvTopSubtitle.text = "Langkah 2 dari 4  •  Pasangan & Keturunan"
                 binding.btnLanjut.text = "Lanjut: Orang Tua  →"
                 renderSpouseAndChildrenVisibility()
             }
             2 -> {
-                binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Orang Tua & Leluhur"
+                binding.tvTopSubtitle.text = "Langkah 2 dari 4  •  Orang Tua & Leluhur"
                 binding.btnLanjut.text = "Lanjut: Saudara  →"
                 updateGrandparentsVisibility()
             }
             3 -> {
-                binding.tvTopSubtitle.text = "Langkah 2 dari 4 • Saudara Pewaris"
-                binding.btnLanjut.text = "Lanjut ke Data Harta  →"
+                binding.tvTopSubtitle.text = "Langkah 2 dari 4  •  Saudara Pewaris"
+                binding.btnLanjut.text = "Lanjut ke Harta  →"
                 updateSiblingsConditionalVisibility()
             }
         }
@@ -521,11 +526,12 @@ class KalkulatorDataAhliWaris : AppCompatActivity() {
     }
 
     private fun styleTab(tab: android.widget.TextView, active: Boolean) {
+        tab.isSelected = active
         if (active) {
             tab.alpha = 1.0f
-            tab.setTextColor(ContextCompat.getColor(this, R.color.emerald_primary))
+            tab.setTextColor(ContextCompat.getColor(this, R.color.gold_primary))
         } else {
-            tab.alpha = 0.65f
+            tab.alpha = 0.75f
             tab.setTextColor(ContextCompat.getColor(this, R.color.text_secondary))
         }
     }

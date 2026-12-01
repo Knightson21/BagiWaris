@@ -94,7 +94,21 @@ class KalkulatorHasil : AppCompatActivity() {
         val nama = result.input.namaPewaris.ifBlank { "Pewaris" }
         binding.tvPewarisSubtitle.text = "$prefix $nama • ${asset.label}"
 
-        binding.tvTotalHartaBersih.text = FormatUtils.formatAmount(result.hartaBersih, asset)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.animateAmount(
+            binding.tvTotalHartaBersih,
+            result.hartaBersih,
+            asset
+        )
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.animateEntrance(
+            listOf(binding.heroResultCard, binding.btnOpenTirkah, binding.containerHeirShares)
+        )
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnExportPng)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnShare)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnCopy)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnSaveHistory)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnOpenTirkah)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnBeranda)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnHitungBaru)
 
         val totalDeductions = result.biayaJenazah + result.hutang + result.wasiatDiakui
         if (totalDeductions > 0) {

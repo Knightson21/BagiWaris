@@ -1,15 +1,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Base.Theme.BagiWaris" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/emerald_primary</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/gold_primary</item>
-        <item name="colorOnSecondary">@color/white</item>
+    <style name="Base.Theme.BagiWaris" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/gold_primary</item>
+        <item name="colorOnPrimary">@color/text_on_gold</item>
+        <item name="colorSecondary">@color/wood_tan</item>
+        <item name="colorOnSecondary">@color/text_on_gold</item>
         <item name="android:colorBackground">@color/bg_canvas</item>
         <item name="colorSurface">@color/surface_white</item>
         <item name="colorOnSurface">@color/text_primary</item>
-        <item name="android:statusBarColor">@color/emerald_dark</item>
-        <item name="android:navigationBarColor">@color/surface_white</item>
-        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
-        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarColor">@color/bg_canvas</item>
     </style>
 </resources>

@@ -57,6 +57,17 @@ class KalkulatorDataHarta : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.optUang)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.optEmas)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.optTanah)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.chip10Jt, 0.92f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.chip50Jt, 0.92f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.chip100Jt, 0.92f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.chip500Jt, 0.92f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.chip1M, 0.92f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnKembali)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnLanjut)
+
         binding.optUang.setOnClickListener { selectAsset(AssetType.UANG) }
         binding.optEmas.setOnClickListener { selectAsset(AssetType.EMAS) }
         binding.optTanah.setOnClickListener { selectAsset(AssetType.TANAH) }
@@ -68,6 +79,7 @@ class KalkulatorDataHarta : AppCompatActivity() {
         binding.chip1M.setOnClickListener { addQuickNominal(1_000_000_000.0) }
 
         binding.swAdaPotongan.setOnCheckedChangeListener { _, isChecked ->
+            com.luthfikarim.bagiwaris.ui.common.UiMotion.beginSmoothTransition(binding.hartaAnimatedRoot, 220L)
             binding.containerDeductions.visibility = if (isChecked) View.VISIBLE else View.GONE
             if (!isChecked) {
                 binding.etBiayaJenazah.setText("")

@@ -28,14 +28,14 @@ class PieChartView @JvmOverloads constructor(
     private val slicePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
     private val holePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = 0xFFFFFFFF.toInt()
+        color = 0xFF1F1611.toInt()
     }
     private val emptyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
-        color = 0xFFE5ECE8.toInt()
+        color = 0xFF2D2018.toInt()
     }
     private val centerTextPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = 0xFF16221E.toInt()
+        color = 0xFFFAF3E6.toInt()
         textAlign = Paint.Align.CENTER
         isFakeBoldText = true
     }

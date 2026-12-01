@@ -3,67 +3,70 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Modern Bright Islamic Emerald & Warm Gold Palette -->
-    <color name="bg_canvas">#FFF4F7F5</color>
-    <color name="surface_white">#FFFFFFFF</color>
-    <color name="surface_subtle">#FFF0F4F2</color>
-    <color name="border_subtle">#FFE0E7E3</color>
-    <color name="divider_light">#FFEDF1EF</color>
+    <!-- Heritage Logo Palette: Warm Chest Espresso + Treasure Gold + Warm Cream -->
+    <color name="bg_canvas">#FF150F0B</color>
+    <color name="surface_white">#FF1F1611</color>
+    <color name="surface_subtle">#FF291D16</color>
+    <color name="border_subtle">#33E6B53A</color>
+    <color name="divider_light">#22E6B53A</color>
 
-    <!-- Primary Emerald -->
-    <color name="emerald_primary">#FF0F5E47</color>
-    <color name="emerald_dark">#FF0A4332</color>
-    <color name="emerald_light">#FF188062</color>
-    <color name="emerald_soft_bg">#FFE8F5F0</color>
-    <color name="emerald_border">#FF84C9B1</color>
+    <!-- Logo Gold & Espresso Accents -->
+    <color name="emerald_primary">#FFE6B53A</color>
+    <color name="emerald_dark">#FF241710</color>
+    <color name="emerald_light">#FFF4CD62</color>
+    <color name="emerald_soft_bg">#24E6B53A</color>
+    <color name="emerald_border">#66E6B53A</color>
 
-    <!-- Warm Islamic Gold -->
-    <color name="gold_primary">#FFC8921A</color>
-    <color name="gold_bright">#FFF2C94C</color>
-    <color name="gold_soft_bg">#FFFFF8E5</color>
-    <color name="gold_border">#FFEAD18A</color>
+    <!-- Warm Treasure Gold & Wood Tan (from logo.png) -->
+    <color name="gold_primary">#FFF2C44B</color>
+    <color name="gold_bright">#FFF7D674</color>
+    <color name="gold_deep">#FFC48D1A</color>
+    <color name="gold_soft_bg">#22F2C44B</color>
+    <color name="gold_border">#59E6B53A</color>
+    <color name="wood_tan">#FFB8895A</color>
+    <color name="cream_badge">#FFFAF3E4</color>
 
-    <!-- Typography (High Contrast > 12:1 on white/canvas) -->
-    <color name="text_primary">#FF16221E</color>
-    <color name="text_secondary">#FF4E5F59</color>
-    <color name="text_muted">#FF7E908A</color>
-    <color name="text_on_emerald">#FFFFFFFF</color>
-    <color name="text_on_emerald_muted">#FFD4EBE3</color>
+    <!-- Warm High-Readability Typography -->
+    <color name="text_primary">#FFFAF3E6</color>
+    <color name="text_secondary">#FFD1C2AE</color>
+    <color name="text_muted">#FF9A8873</color>
+    <color name="text_on_gold">#FF1C120B</color>
+    <color name="text_on_emerald">#FFFAF3E6</color>
+    <color name="text_on_emerald_muted">#FFD4C1A9</color>
 
-    <!-- Semantic & Chart Colors -->
-    <color name="status_success">#FF15803D</color>
-    <color name="status_success_bg">#FFE6F7EC</color>
-    <color name="status_warn">#FFB45309</color>
-    <color name="status_warn_bg">#FFFEF3C7</color>
-    <color name="status_danger">#FFC62828</color>
-    <color name="status_danger_bg">#FFFEECEC</color>
+    <!-- Semantic Colors (harmonized with logo crimson & warm gold) -->
+    <color name="status_success">#FF63D192</color>
+    <color name="status_success_bg">#2463D192</color>
+    <color name="status_warn">#FFF4B942</color>
+    <color name="status_warn_bg">#24F4B942</color>
+    <color name="status_danger">#FFE57373</color>
+    <color name="status_danger_bg">#26A63237</color>
 
-    <color name="chart_1">#FF0F5E47</color>
-    <color name="chart_2">#FFC8921A</color>
-    <color name="chart_3">#FF2563EB</color>
-    <color name="chart_4">#FF7C3AED</color>
-    <color name="chart_5">#FFEA580C</color>
-    <color name="chart_6">#FF0891B2</color>
+    <!-- Warm Harmonious Chart Colors -->
+    <color name="chart_1">#FFF2C44B</color>
+    <color name="chart_2">#FFC88B4B</color>
+    <color name="chart_3">#FF63D192</color>
+    <color name="chart_4">#FF64B5F6</color>
+    <color name="chart_5">#FFD96B6B</color>
+    <color name="chart_6">#FFBA8EE8</color>
 
-    <!-- Legacy aliases kept for compatibility -->
-    <color name="primary_color">#FF0F5E47</color>
-    <color name="secondary_color">#FFC8921A</color>
-    <color name="highlight_color">#FF2563EB</color>
-    <color name="highlight_color_faded">#FFF0F4F2</color>
-    <color name="bg_obsidian">#FF0A4332</color>
-    <color name="surface_card">#FFFFFFFF</color>
-    <color name="surface_card_elevated">#FFFFFFFF</color>
-    <color name="surface_input">#FFF4F7F5</color>
-    <color name="gold_accent">#FFC8921A</color>
-    <color name="gold_deep">#FFA47412</color>
-    <color name="gold_tint_bg">#FFFFF8E5</color>
-    <color name="text_on_gold">#FF16221E</color>
-    <color name="emerald">#FF0F5E47</color>
-    <color name="emerald_bg">#FFE8F5F0</color>
-    <color name="amber_warn">#FFB45309</color>
-    <color name="amber_bg">#FFFEF3C7</color>
-    <color name="coral_danger">#FFC62828</color>
-    <color name="coral_bg">#FFFEECEC</color>
-    <color name="sky_info">#FF2563EB</color>
-    <color name="lavender_accent">#FF7C3AED</color>
+    <!-- Compatibility aliases -->
+    <color name="primary_color">#FFE6B53A</color>
+    <color name="secondary_color">#FFF2C44B</color>
+    <color name="highlight_color">#FFB8895A</color>
+    <color name="highlight_color_faded">#FF291D16</color>
+    <color name="bg_obsidian">#FF150F0B</color>
+    <color name="surface_card">#FF1F1611</color>
+    <color name="surface_card_elevated">#FF281C15</color>
+    <color name="surface_input">#FF241A13</color>
+    <color name="gold_accent">#FFE6B53A</color>
+    <color name="gold_tint_bg">#24F2C44B</color>
+    <color name="emerald">#FF63D192</color>
+    <color name="emerald_bg">#2463D192</color>
+    <color name="amber_warn">#FFF4B942</color>
+    <color name="amber_bg">#24F4B942</color>
+    <color name="coral_danger">#FFE57373</color>
+    <color name="coral_bg">#26A63237</color>
+    <color name="sky_info">#FF64B5F6</color>
+    <color name="lavender_accent">#FFBA8EE8</color>
 </resources>

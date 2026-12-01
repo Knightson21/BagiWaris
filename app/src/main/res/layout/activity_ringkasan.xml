@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="@color/bg_canvas">
 
-    <!-- Top Emerald App Bar -->
     <LinearLayout
         android:id="@+id/topBar"
         android:layout_width="0dp"
@@ -15,7 +14,7 @@
         android:orientation="vertical"
         android:paddingHorizontal="16dp"
         android:paddingTop="14dp"
-        android:paddingBottom="16dp"
+        android:paddingBottom="14dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -34,7 +33,7 @@
                 android:contentDescription="@string/action_back"
                 android:padding="8dp"
                 app:srcCompat="@drawable/ic_arrow_back"
-                app:tint="@color/white" />
+                app:tint="@color/gold_primary" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -46,16 +45,16 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Ringkasan Data"
-                    android:textColor="@color/white"
-                    android:textSize="19sp"
+                    android:text="Ringkasan Sebelum Hitung"
+                    android:textColor="@color/text_primary"
+                    android:textSize="18.5sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Langkah 4 dari 4 • Periksa sebelum hitung"
-                    android:textColor="@color/text_on_emerald_muted"
+                    android:text="Langkah 4 dari 4  •  Pastikan datanya sudah sesuai"
+                    android:textColor="@color/text_muted"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
@@ -63,12 +62,12 @@
         <ProgressBar
             style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="5dp"
+            android:layout_height="4dp"
             android:layout_marginTop="12dp"
             android:max="100"
             android:progress="100"
-            android:progressBackgroundTint="#40FFFFFF"
-            android:progressTint="@color/gold_bright" />
+            android:progressBackgroundTint="#26E6B53A"
+            android:progressTint="@color/gold_primary" />
     </LinearLayout>
 
     <ScrollView
@@ -80,21 +79,21 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/topBar">
 
+        <!-- Single Clean Summary Sheet (not 3 heavy separate cards!) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
             android:paddingTop="18dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="28dp">
 
-            <!-- Pewaris Summary Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_card_clean"
                 android:orientation="vertical"
-                android:padding="18dp">
+                android:padding="20dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -107,7 +106,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Data Pewaris" />
+                        android:text="Pewaris" />
 
                     <TextView
                         android:id="@+id/btnEditPewaris"
@@ -118,7 +117,7 @@
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="4dp"
                         android:text="Ubah"
-                        android:textColor="@color/emerald_primary"
+                        android:textColor="@color/gold_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -127,20 +126,16 @@
                     android:id="@+id/tvSummaryPewaris"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:lineSpacingMultiplier="1.4"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
-            </LinearLayout>
 
-            <!-- Heirs Summary Card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_card_clean"
-                android:orientation="vertical"
-                android:padding="18dp">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="16dp"
+                    android:background="@color/divider_light" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -153,7 +148,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Ahli Waris yang Masih Hidup" />
+                        android:text="Keluarga / Ahli Waris" />
 
                     <TextView
                         android:id="@+id/btnEditAhliWaris"
@@ -164,7 +159,7 @@
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="4dp"
                         android:text="Ubah"
-                        android:textColor="@color/emerald_primary"
+                        android:textColor="@color/gold_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -173,20 +168,16 @@
                     android:id="@+id/tvSummaryAhliWaris"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:lineSpacingMultiplier="1.4"
                     android:textColor="@color/text_secondary"
                     android:textSize="14sp" />
-            </LinearLayout>
 
-            <!-- Harta Summary Card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_card_emerald"
-                android:orientation="vertical"
-                android:padding="18dp">
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="16dp"
+                    android:background="@color/divider_light" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -195,13 +186,11 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        style="@style/BagiWaris.SectionTitle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Rincian Harta (Tirkah)"
-                        android:textColor="@color/gold_bright"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:text="Harta Peninggalan" />
 
                     <TextView
                         android:id="@+id/btnEditHarta"
@@ -212,7 +201,7 @@
                         android:paddingHorizontal="8dp"
                         android:paddingVertical="4dp"
                         android:text="Ubah"
-                        android:textColor="@color/white"
+                        android:textColor="@color/gold_primary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -221,16 +210,14 @@
                     android:id="@+id/tvSummaryHarta"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:lineSpacingMultiplier="1.4"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp" />
             </LinearLayout>
-
         </LinearLayout>
     </ScrollView>
 
-    <!-- Bottom Sticky Action Bar -->
     <LinearLayout
         android:id="@+id/bottomBar"
         android:layout_width="0dp"
@@ -252,8 +239,8 @@
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
-            android:text="Hitung Pembagian Waris Sekarang  →"
-            android:textColor="@color/white"
+            android:text="Lihat Hasil Pembagian  →"
+            android:textColor="@color/text_on_gold"
             android:textSize="16sp"
             android:textStyle="bold" />
     </LinearLayout>

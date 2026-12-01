@@ -85,6 +85,18 @@ class MainActivity : AppCompatActivity() {
 
         binding.cardAbout.setOnClickListener { showAboutDialog() }
         binding.btnInfoTop.setOnClickListener { showAboutDialog() }
+
+        // Tactile VFX & gentle staggered entrance
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnMulaiHitung)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.cardTirkahWorkspace, 0.98f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.cardPanduan, 0.98f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.cardRiwayat, 0.98f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.cardAbout, 0.98f)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.cardPresetKeluarga)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.cardPresetAul)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.animateEntrance(
+            listOf(binding.homeHeaderRow, binding.tvGreeting, binding.btnMulaiHitung, binding.menuSurface)
+        )
     }
 
     private fun openDemoPreset(preset: WarisInput) {

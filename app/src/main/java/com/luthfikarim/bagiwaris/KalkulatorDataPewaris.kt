@@ -42,22 +42,33 @@ class KalkulatorDataPewaris : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.optLakiLaki)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.optPerempuan)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.optSudahMenikah)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.optBelumMenikah)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.attachPressFeedback(binding.btnLanjut)
+        com.luthfikarim.bagiwaris.ui.common.UiMotion.animateEntrance(listOf(binding.formContainer))
+
         binding.optLakiLaki.setOnClickListener {
             selectedGender = Gender.LAKI_LAKI
             renderSelections()
+            com.luthfikarim.bagiwaris.ui.common.UiMotion.popView(binding.tvOptLaki, 1.08f)
         }
         binding.optPerempuan.setOnClickListener {
             selectedGender = Gender.PEREMPUAN
             renderSelections()
+            com.luthfikarim.bagiwaris.ui.common.UiMotion.popView(binding.tvOptPerempuan, 1.08f)
         }
 
         binding.optSudahMenikah.setOnClickListener {
             selectedMaritalStatus = MaritalStatus.SUDAH_MENIKAH
             renderSelections()
+            com.luthfikarim.bagiwaris.ui.common.UiMotion.popView(binding.tvOptSudahMenikah, 1.08f)
         }
         binding.optBelumMenikah.setOnClickListener {
             selectedMaritalStatus = MaritalStatus.BELUM_MENIKAH
             renderSelections()
+            com.luthfikarim.bagiwaris.ui.common.UiMotion.popView(binding.tvOptBelumMenikah, 1.08f)
         }
 
         binding.btnBackTop.setOnClickListener {
@@ -72,7 +83,7 @@ class KalkulatorDataPewaris : AppCompatActivity() {
     }
 
     private fun renderSelections() {
-        val activeColor = ContextCompat.getColor(this, R.color.emerald_primary)
+        val activeColor = ContextCompat.getColor(this, R.color.gold_primary)
         val defaultColor = ContextCompat.getColor(this, R.color.text_primary)
 
         val isMale = selectedGender == Gender.LAKI_LAKI
